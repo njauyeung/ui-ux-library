@@ -148,5 +148,3 @@
 @font-face{font-family:"Supreme";src:url("./fonts/Supreme-VariableItalic.woff2") format("woff2");font-weight:100 800;font-style:italic;font-display:swap}
 @font-face{font-family:"Gambetta";src:url("./fonts/Gambetta-Variable.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
 @font-face{font-family:"Gambetta";src:url("./fonts/Gambetta-VariableItalic.woff2") format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
-/* Font switcher: restyle every preview, but leave code and icon fonts alone */
-[data-preview-font] .stage :where(*:not(code, pre, kbd, samp, svg, svg *)){font-family:var(--preview-font) !important}

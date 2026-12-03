@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Code2, Copy, Maximize2, Moon, RotateCcw, Search, Star, Sun, Type, X } from "lucide-react";
+import { ArrowUpRight, Check, Code2, Copy, Maximize2, Moon, RotateCcw, Search, Sun, X } from "lucide-react";
 import { Component, type ReactNode, Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { BklitLogo } from "/home/claude/src/bklit-ui/apps/web/components/icons/bklit";
 import { CHART_TYPES, CHARTS } from "./bklit";
@@ -51,11 +51,6 @@ const TAGS: [string, string][] = [["picks", "My picks"], ...CATS, ...CHART_TAGS]
 const LABEL = Object.fromEntries(TAGS);
 const kind = (t: string) => (t === "picks" ? "picks" : t.startsWith("chart:") ? "chart" : "cat");
 const DEFAULT_PICKS = ["spending-ring", "ai-handoff", "amount-pad", "ai-schedule", "ai-send", "metric-card", "ai-tool-calls", "stay-picker", "boarding-pass", "ai-prompt", "ai-input-search", "ai-loading", "ai-text-loading", "ai-voice", "ai-tool-approval", "ai-checkout", "ai-connect", "ai-attachment", "ai-code-run"];
-
-function loadPicks(): string[] {
-  try { const v = localStorage.getItem("kk-picks"); if (v) return JSON.parse(v); } catch {}
-  return DEFAULT_PICKS;
-}
 
 class Boundary extends Component<{ children: ReactNode }, { err: boolean }> {
   state = { err: false };
@@ -118,7 +113,7 @@ function useCopy() {
   return [done, copy] as const;
 }
 
-function Card({ el, picked, onPick, onOpen }: { el: El; picked: boolean; onPick: () => void; onOpen: () => void }) {
+function Card({ el, onOpen }: { el: El; onOpen: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const [live, setLive] = useState(false);
   const [run, setRun] = useState(0);
@@ -144,9 +139,6 @@ function Card({ el, picked, onPick, onOpen }: { el: El; picked: boolean; onPick:
         <h3 className="min-w-0 flex-1 truncate font-medium text-sm" title={el.desc}>{el.title}</h3>
         <IconBtn label={copied ? "Copied" : el.code ? "Copy code" : "Copy install command"} onClick={() => copy(el.copy)}>{copied ? <Check size={14} /> : <Copy size={14} />}</IconBtn>
         <a aria-label="Open original" className="grid size-8 shrink-0 place-items-center rounded-full text-neutral-400 hover:bg-neutral-100 hover:text-neutral-900 dark:hover:bg-neutral-800 dark:hover:text-neutral-100" href={el.href} rel="noopener" target="_blank" title="Open original"><ArrowUpRight size={15} /></a>
-        <IconBtn label={picked ? "Remove from My picks" : "Add to My picks"} on={picked} onClick={onPick}>
-          <Star className={picked ? "fill-amber-400 text-amber-400" : ""} size={15} />
-        </IconBtn>
       </div>
     </article>
   );
@@ -158,7 +150,8 @@ function TagSearch({ tags, setTags, q, setQ }: { tags: string[]; setTags: (t: st
   const wrap = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const term = q.replace(/^#/, "").trim().toLowerCase();
-  const sugg = TAGS.filter(([id, l]) => !tags.includes(id) && (term ? l.toLowerCase().includes(term) : kind(id) !== "chart"));
+  const chartsOn = tags.some((t) => t === "charts" || kind(t) === "chart");
+  const sugg = TAGS.filter(([id, l]) => !tags.includes(id) && (term ? l.toLowerCase().includes(term) : chartsOn ? kind(id) === "chart" : kind(id) !== "chart"));
   useEffect(() => {
     const off = (e: MouseEvent) => { if (!wrap.current?.contains(e.target as Node)) setOpen(false); };
     document.addEventListener("mousedown", off);
@@ -180,6 +173,7 @@ function TagSearch({ tags, setTags, q, setQ }: { tags: string[]; setTags: (t: st
           aria-label="Search elements or add a tag"
           className="min-w-[8rem] flex-1 bg-transparent py-1 text-base outline-none placeholder:text-neutral-400"
           onChange={(e) => { setQ(e.target.value); setOpen(true); setHi(0); }}
+          onClick={() => setOpen(true)}
           onFocus={() => setOpen(true)}
           onKeyDown={(e) => {
             if (e.key === "Backspace" && !q && tags.length) setTags(tags.slice(0, -1));
@@ -200,7 +194,7 @@ function TagSearch({ tags, setTags, q, setQ }: { tags: string[]; setTags: (t: st
               {l}
             </button>
           ))}
-          {!q ? <span className="self-center px-1 text-[12px] text-neutral-400">Type a chart name for chart types</span> : null}
+          {!q && !chartsOn ? <span className="self-center px-1 text-[12px] text-neutral-400">Pick Charts to see chart types</span> : null}
         </div>
       ) : null}
     </div>
@@ -245,7 +239,7 @@ function Viewer({ el, onClose }: { el: El; onClose: () => void }) {
   );
 }
 
-function FontCard({ f, text, onText, picked, onPick }: { f: Font; text: string; onText: (t: string) => void; picked: boolean; onPick: () => void }) {
+function FontCard({ f, text, onText }: { f: Font; text: string; onText: (t: string) => void }) {
   const [w, setW] = useState(Math.min(500, f.max));
   const [size, setSize] = useState(56);
   const [italic, setItalic] = useState(false);
@@ -259,7 +253,6 @@ function FontCard({ f, text, onText, picked, onPick }: { f: Font; text: string; 
         <h3 className="min-w-0 flex-1 truncate text-sm"><b className="font-medium">{f.name}</b> <span className="text-neutral-500">· {f.kind} · {f.min}–{f.max}</span></h3>
         <IconBtn label={copied ? "Copied" : "Copy CSS"} onClick={() => copy(css)}>{copied ? <Check size={14} /> : <Copy size={14} />}</IconBtn>
         <a aria-label="Open on Fontshare" className="grid size-8 shrink-0 place-items-center rounded-full text-neutral-400 hover:bg-neutral-100 hover:text-neutral-900 dark:hover:bg-neutral-800 dark:hover:text-neutral-100" href={`https://www.fontshare.com/fonts/${f.slug}`} rel="noopener" target="_blank" title="Open on Fontshare"><ArrowUpRight size={15} /></a>
-        <IconBtn label={picked ? "Stop previewing elements in this font" : "Preview all elements in this font"} on={picked} onClick={onPick}><Type className={picked ? "text-[var(--foreground)]" : ""} size={15} /></IconBtn>
       </div>
       <div
         className="min-h-[200px] flex-1 overflow-hidden px-6 py-6 leading-[1.08] outline-none [overflow-wrap:anywhere]"
@@ -285,11 +278,11 @@ function FontCard({ f, text, onText, picked, onPick }: { f: Font; text: string; 
   );
 }
 
-function FontsView({ font, setFont }: { font: string; setFont: (f: string) => void }) {
+function FontsView() {
   const [text, setText] = useState("Build the library once, reuse it everywhere.");
   return (
     <>
-      {FONTS.map((f) => <FontCard f={f} key={f.slug} onPick={() => setFont(font === f.name ? "" : f.name)} onText={setText} picked={font === f.name} text={text} />)}
+      {FONTS.map((f) => <FontCard f={f} key={f.slug} onText={setText} text={text} />)}
     </>
   );
 }
@@ -297,15 +290,8 @@ function FontsView({ font, setFont }: { font: string; setFont: (f: string) => vo
 export default function App() {
   const [tags, setTags] = useState<string[]>([]);
   const [q, setQ] = useState("");
-  const [picks, setPicks] = useState<string[]>(loadPicks);
+  const [picks, setPicks] = useState<string[]>(DEFAULT_PICKS);
   const [open, setOpen] = useState<El | null>(null);
-  const [font, setFont] = useState<string>(() => { try { return localStorage.getItem("ui-font") || ""; } catch { return ""; } });
-  useEffect(() => {
-    const root = document.documentElement, f = FONTS.find((x) => x.name === font);
-    if (f) { root.dataset.previewFont = f.name; root.style.setProperty("--preview-font", fontStack(f)); }
-    else { delete root.dataset.previewFont; root.style.removeProperty("--preview-font"); }
-    try { localStorage.setItem("ui-font", font); } catch {}
-  }, [font]);
   const [dark, setDark] = useState(() => matchMedia("(prefers-color-scheme: dark)").matches);
   useEffect(() => {
     const root = document.documentElement;
@@ -316,15 +302,10 @@ export default function App() {
     return () => mo.disconnect();
   }, []);
   useEffect(() => { document.documentElement.classList.toggle("dark", dark); }, [dark]);
-  useEffect(() => { try { localStorage.setItem("kk-picks", JSON.stringify(picks)); } catch {} }, [picks]);
-  // On the live site, picks saved in the repo's buckets.json are the starting set.
+  // My picks come from the repo's buckets.json (kept up to date by Claude), not from the page.
   useEffect(() => {
-    let saved = false;
-    try { saved = !!localStorage.getItem("kk-picks-edited"); } catch {}
-    if (saved) return;
-    fetch("buckets.json").then((r) => (r.ok ? r.json() : null)).then((b) => { if (Array.isArray(b?.picks)) setPicks(b.picks); }).catch(() => {});
+    fetch("buckets.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((b) => { if (Array.isArray(b?.picks)) setPicks(b.picks); }).catch(() => {});
   }, []);
-  const toggle = (s: string) => { try { localStorage.setItem("kk-picks-edited", "1"); } catch {} ; setPicks((p) => (p.includes(s) ? p.filter((x) => x !== s) : [...p, s])); };
 
   const term = q.startsWith("#") ? "" : q.trim().toLowerCase();
   const shown = useMemo(() => {
@@ -338,53 +319,24 @@ export default function App() {
   }, [tags, picks, term]);
 
   const cat = tags.find((t) => kind(t) === "cat");
-  const chartTag = tags.find((t) => kind(t) === "chart");
-  const inCharts = cat === "charts" || !!chartTag;
-  const activeTab = inCharts ? "charts" : tags.length === 0 ? "all" : tags.length === 1 ? tags[0] : "";
-  const tabCls = (on: boolean) => `shrink-0 border-b-2 py-2.5 text-[13px] transition ${on ? "border-[var(--foreground)] text-[var(--foreground)]" : "border-transparent text-neutral-500 hover:text-[var(--foreground)]"}`;
-  const pillCls = (on: boolean) => `shrink-0 rounded-full px-3 py-1 text-[12.5px] transition ${on ? "bg-[var(--foreground)] text-[var(--background)]" : "text-neutral-500 hover:text-[var(--foreground)]"}`;
 
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-[60] border-b bg-[var(--background)]/85 backdrop-blur">
-        <div className="mx-auto flex max-w-[1320px] items-center gap-2 px-4 pt-4 sm:px-8">
-          <h1 className="flex-1 font-semibold text-lg tracking-tight">UI/UX Library</h1>
-          <label className="relative flex h-8 items-center gap-1.5 rounded-full border pr-2.5 pl-3 text-[13px] text-neutral-600 dark:text-neutral-400" title="Preview every element in one of your fonts">
-            <Type size={14} />
-            <select aria-label="Preview font" className="cursor-pointer appearance-none bg-transparent pr-3 outline-none" onChange={(e) => setFont(e.target.value)} style={font ? { fontFamily: fontStack(FONTS.find((x) => x.name === font)!) } : undefined} value={font}>
-              <option value="">Original fonts</option>
-              {FONTS.map((f) => <option key={f.name} value={f.name}>{f.name}</option>)}
-            </select>
-            <span aria-hidden="true" className="pointer-events-none absolute right-2.5 text-[9px]">▼</span>
-          </label>
-          <IconBtn label={dark ? "Light previews" : "Dark previews"} onClick={() => setDark((d) => !d)}>{dark ? <Sun size={15} /> : <Moon size={15} />}</IconBtn>
-          <a className="flex items-center gap-2 rounded-full border py-1 pr-3 pl-1.5 text-[13px] text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white" href="https://kokonutui.com" rel="noopener" target="_blank" title="Components by Kokonut UI (MIT)">
-            <KokonutLogo size={20} /><span className="hidden sm:inline">Kokonut UI</span>
-          </a>
-          <a className="flex items-center gap-2 rounded-full border py-1 pr-3 pl-2.5 text-[13px] text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white" href="https://bklit.com/charts" rel="noopener" target="_blank" title="Charts by Bklit UI (MIT)">
-            <span className="grid h-5 place-items-center"><BklitLogo size={12} theme={dark ? "dark" : "light"} /></span><span className="hidden sm:inline">Bklit UI</span>
-          </a>
+      <header className="sticky top-0 z-[60] border-b bg-[var(--background)]/85 pb-4 backdrop-blur">
+        <div className="mx-auto grid max-w-[1320px] grid-cols-[1fr_auto_1fr] items-center px-4 pt-6 sm:px-8">
+          <span />
+          <h1 className="font-bold text-[clamp(28px,4vw,40px)] leading-none tracking-[-0.02em]" style={{ fontFamily: '"Satoshi", ui-sans-serif, system-ui, sans-serif' }}>UI/UX Library</h1>
+          <div className="flex justify-end">
+            <IconBtn label={dark ? "Light mode" : "Dark mode"} onClick={() => setDark((d) => !d)}>{dark ? <Sun size={16} /> : <Moon size={16} />}</IconBtn>
+          </div>
         </div>
-        <div className="mx-auto max-w-[1320px] px-4 pt-4 sm:px-8">
+        <div className="mx-auto mt-5 max-w-3xl px-4 sm:px-8">
           <TagSearch q={q} setQ={setQ} setTags={setTags} tags={tags} />
         </div>
-        <nav className="mx-auto mt-2 flex max-w-[1320px] gap-5 overflow-x-auto px-4 [scrollbar-width:none] sm:px-8">
-          {[["all", "All"] as [string, string], ["picks", "My picks"] as [string, string], ...CATS].map(([id, l]) => (
-            <button className={tabCls(activeTab === id)} key={id} onClick={() => setTags(id === "all" ? [] : [id])} type="button">{l}</button>
-          ))}
-        </nav>
-        {inCharts ? (
-          <div className="mx-auto flex max-w-[1320px] gap-1 overflow-x-auto px-4 pb-2.5 [scrollbar-width:none] sm:px-8">
-            <button className={pillCls(!chartTag)} onClick={() => setTags(withTag(tags.filter((t) => kind(t) !== "chart"), "charts"))} type="button">All charts</button>
-            {CHART_TAGS.map(([id, l]) => (
-              <button className={pillCls(chartTag === id)} key={id} onClick={() => setTags(withTag(tags, id))} type="button">{l}</button>
-            ))}
-          </div>
-        ) : null}
       </header>
       <main className={`mx-auto grid max-w-[1320px] grid-cols-1 gap-4 px-4 py-6 sm:px-8 ${cat === "fonts" ? "lg:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3"}`}>
-        {cat === "fonts" ? <FontsView font={font} setFont={setFont} /> : shown.map((e) => <Card el={e} key={e.id} onOpen={() => setOpen(e)} onPick={() => toggle(e.id)} picked={picks.includes(e.id)} />)}
-        {cat !== "fonts" && shown.length === 0 ? <p className="col-span-full py-24 text-center text-neutral-500 text-sm">{tags.includes("picks") && !picks.length ? "Star an element to add it to My picks." : "Nothing matches."}</p> : null}
+        {cat === "fonts" ? <FontsView /> : shown.map((e) => <Card el={e} key={e.id} onOpen={() => setOpen(e)} />)}
+        {cat !== "fonts" && shown.length === 0 ? <p className="col-span-full py-24 text-center text-neutral-500 text-sm">Nothing matches.</p> : null}
       </main>
       {open ? <Viewer el={open} onClose={() => setOpen(null)} /> : null}
     </div>

@@ -12,13 +12,13 @@ A catalogue of UI elements, charts and fonts to pick from for new builds. Every 
 | [Bklit UI](https://bklit.com/charts) | Charts: area, bar, candlestick, choropleth, composed, funnel, gantt, gauge, heatmap, line, profit/loss, live line, pie, radar, radial, ring, scatter, sankey, sparkline, sunburst | 240 examples | MIT (charts only; Bklit Studio is not included) |
 | [Fontshare](https://www.fontshare.com) | Satoshi, Switzer, Supreme, Gambetta (variable) | 4 fonts | ITF Free Font License, self-hosted for this site |
 
-On the page: tabs by type, a search bar that takes tags (type `#` or a name such as "bar"), stars for **My picks**, a font switcher that restyles every element in one of the four fonts, and an expand view (charts also show their code).
+On the page: one search bar. Type to search, or pick a tag (My picks, a category, Charts then a chart type, Fonts). Each card links to its original and copies its install command (charts copy their example code); expand shows it large, and charts also show their code.
 
 ## Files
 
 - `index.html`: the whole site in one file (built from `app/`).
 - `library.json`: every element as data: id, source, category, chart type, title, description, link to the original, install command, and for charts the example code. This is the file to read when pulling an element into another project.
-- `buckets.json`: saved groups of element ids. `picks` is the starting set for **My picks** on the live site. Stars you click on the page are remembered in that browser only; to make a pick permanent, add its id here.
+- `buckets.json`: saved groups of element ids. `picks` is what the **My picks** tag shows on the live site. To change it, edit the ids here (or ask Claude to).
 - `app/`: source of the page (Vite + React + Tailwind).
 
 ## Using an element in a project
