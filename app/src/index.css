@@ -1,0 +1,152 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@custom-variant dark (&:is(.dark *));
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-sidebar: hsl(var(--sidebar-background));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-float-slow: float 8s ease-in-out infinite;
+  --animate-cursor: cursor 1s ease-in-out infinite;
+  --animate-border-trace: border-trace 1.2s ease-out forwards;
+  --animate-bounce-music: bounce-music 0.8s ease-in-out infinite;
+
+  @keyframes bounce-music {
+    0%,
+    100% {
+      height: 6px;
+    }
+    50% {
+      height: 26px;
+    }
+  }
+
+  @keyframes border-trace {
+    0% {
+      stroke-dashoffset: 1000;
+    }
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes cursor {
+    0%,
+    50% {
+      opacity: 1;
+    }
+    51%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+
+    to {
+      height: 0;
+    }
+  }
+}
+@theme inline {
+  --color-card: var(--card); --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover); --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary); --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent); --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive); --color-border: var(--border); --color-input: var(--input); --color-ring: var(--ring);
+}
+:root{--radius:.5rem;--background:#fff;--foreground:#0a0a0a;--card:#fff;--card-foreground:#0a0a0a;--popover:#fff;--popover-foreground:#0a0a0a;--primary:#171717;--primary-foreground:#fafafa;--secondary:#f5f5f5;--secondary-foreground:#171717;--muted:#f5f5f5;--muted-foreground:#737373;--accent:#f5f5f5;--accent-foreground:#171717;--destructive:#e7000b;--border:#e5e5e5;--input:#e5e5e5;--ring:#a1a1a1}
+.dark{--background:#0a0a0a;--foreground:#fafafa;--card:#171717;--card-foreground:#fafafa;--popover:#171717;--popover-foreground:#fafafa;--primary:#e5e5e5;--primary-foreground:#171717;--secondary:#262626;--secondary-foreground:#fafafa;--muted:#262626;--muted-foreground:#a1a1a1;--accent:#262626;--accent-foreground:#fafafa;--destructive:#ff6467;--border:rgb(255 255 255/.1);--input:rgb(255 255 255/.15);--ring:#737373}
+@layer base{*{border-color:var(--border)}body{background:var(--background);color:var(--foreground);font-family:Geist,ui-sans-serif,system-ui,sans-serif}button{cursor:pointer}}
+
+/* ---- Bklit UI charts: sources to scan + chart tokens (own palette) ---- */
+@source "/home/claude/src/bklit-ui/packages/ui/src";
+@source "/home/claude/src/bklit-ui/apps/web/components/charts";
+@source "/home/claude/src/bklit-ui/apps/web/components/docs";
+@source "/home/claude/src/bklit-ui/apps/web/components/ui";
+@source "/home/claude/src/bklit-ui/apps/web/components/icons";
+@source "/home/claude/src/bklit-ui/apps/web/lib";
+@theme inline {
+  --color-chart-1: var(--chart-1); --color-chart-2: var(--chart-2); --color-chart-3: var(--chart-3); --color-chart-4: var(--chart-4); --color-chart-5: var(--chart-5);
+  --color-chart-positive: var(--chart-positive); --color-chart-negative: var(--chart-negative); --color-chart-label: var(--chart-label);
+  --color-chart-tooltip-background: var(--chart-tooltip-background); --color-chart-tooltip-foreground: var(--chart-tooltip-foreground); --color-chart-tooltip-muted: var(--chart-tooltip-muted);
+  --color-chart-indicator: var(--chart-indicator-color); --color-chart-indicator-secondary: var(--chart-indicator-secondary-color);
+  --color-legend: var(--legend); --color-legend-foreground: var(--legend-foreground); --color-legend-muted: var(--legend-muted); --color-legend-muted-foreground: var(--legend-muted-foreground); --color-legend-track: var(--legend-track);
+  --color-success: #16a34a; --color-warning: #d97706; --color-info: #2563eb;
+}
+:root{
+  --chart-1:#3b82f6;--chart-2:#8b5cf6;--chart-3:#14b8a6;--chart-4:#f59e0b;--chart-5:#f43f5e;
+  --chart-positive:#16a34a;--chart-negative:#e11d48;--chart-label:#737373;--chart-grid:rgb(0 0 0/.07);--chart-background:#fff;
+  --chart-foreground:#171717;--chart-foreground-muted:#737373;--chart-line-primary:var(--chart-1);--chart-line-secondary:var(--chart-2);
+  --chart-tooltip-background:#fff;--chart-tooltip-foreground:#171717;--chart-tooltip-muted:#737373;
+  --chart-indicator-color:#171717;--chart-indicator-secondary-color:#a3a3a3;--chart-crosshair:rgb(0 0 0/.25);--chart-brush-border:rgb(0 0 0/.2);
+  --chart-segment-line:rgb(0 0 0/.15);--chart-segment-background:rgb(0 0 0/.03);--chart-link:rgb(0 0 0/.08);--chart-link-active:rgb(0 0 0/.2);
+  --chart-marker-background:#fff;--chart-marker-border:#e5e5e5;--chart-marker-foreground:#171717;--chart-marker-badge-background:#171717;--chart-marker-badge-foreground:#fff;
+  --chart-scale-01:#dbeafe;--chart-scale-02:#93c5fd;--chart-scale-03:#60a5fa;--chart-scale-04:#2563eb;--chart-scale-05:#1e3a8a;--chart-scale-pattern-color:rgb(0 0 0/.08);
+  --legend:#fff;--legend-foreground:#171717;--legend-muted:#f5f5f5;--legend-muted-foreground:#737373;--legend-track:#e5e5e5;--chart-toolbar-end:#fff;
+}
+.dark{
+  --chart-1:#60a5fa;--chart-2:#a78bfa;--chart-3:#2dd4bf;--chart-4:#fbbf24;--chart-5:#fb7185;
+  --chart-positive:#4ade80;--chart-negative:#fb7185;--chart-label:#a3a3a3;--chart-grid:rgb(255 255 255/.08);--chart-background:#171717;
+  --chart-foreground:#fafafa;--chart-foreground-muted:#a3a3a3;
+  --chart-tooltip-background:#262626;--chart-tooltip-foreground:#fafafa;--chart-tooltip-muted:#a3a3a3;
+  --chart-indicator-color:#fafafa;--chart-indicator-secondary-color:#737373;--chart-crosshair:rgb(255 255 255/.3);--chart-brush-border:rgb(255 255 255/.25);
+  --chart-segment-line:rgb(255 255 255/.15);--chart-segment-background:rgb(255 255 255/.03);--chart-link:rgb(255 255 255/.08);--chart-link-active:rgb(255 255 255/.25);
+  --chart-marker-background:#262626;--chart-marker-border:#404040;--chart-marker-foreground:#fafafa;--chart-marker-badge-background:#fafafa;--chart-marker-badge-foreground:#171717;
+  --chart-scale-01:#1e3a8a;--chart-scale-02:#1d4ed8;--chart-scale-03:#3b82f6;--chart-scale-04:#93c5fd;--chart-scale-05:#dbeafe;--chart-scale-pattern-color:rgb(255 255 255/.08);
+  --legend:#171717;--legend-foreground:#fafafa;--legend-muted:#262626;--legend-muted-foreground:#a3a3a3;--legend-track:#404040;--chart-toolbar-end:#171717;
+}
+.legend-container:has([data-hovered]) > *:not([data-hovered]){opacity:.5}
+.legend-container > *{transition:opacity 150ms ease-out}
+
+/* ---- Fontshare picks (ITF Free Font License, self-hosted, files unmodified) ---- */
+@font-face{font-family:"Satoshi";src:url("./fonts/Satoshi-Variable.woff2") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Satoshi";src:url("./fonts/Satoshi-VariableItalic.woff2") format("woff2");font-weight:300 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Switzer";src:url("./fonts/Switzer-Variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Switzer";src:url("./fonts/Switzer-VariableItalic.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Supreme";src:url("./fonts/Supreme-Variable.woff2") format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Supreme";src:url("./fonts/Supreme-VariableItalic.woff2") format("woff2");font-weight:100 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Gambetta";src:url("./fonts/Gambetta-Variable.woff2") format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Gambetta";src:url("./fonts/Gambetta-VariableItalic.woff2") format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+/* Font switcher: restyle every preview, but leave code and icon fonts alone */
+[data-preview-font] .stage :where(*:not(code, pre, kbd, samp, svg, svg *)){font-family:var(--preview-font) !important}

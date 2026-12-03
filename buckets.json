@@ -1,0 +1,23 @@
+{
+ "picks": [
+  "spending-ring",
+  "ai-handoff",
+  "amount-pad",
+  "ai-schedule",
+  "ai-send",
+  "metric-card",
+  "ai-tool-calls",
+  "stay-picker",
+  "boarding-pass",
+  "ai-prompt",
+  "ai-input-search",
+  "ai-loading",
+  "ai-text-loading",
+  "ai-voice",
+  "ai-tool-approval",
+  "ai-checkout",
+  "ai-connect",
+  "ai-attachment",
+  "ai-code-run"
+ ]
+}
