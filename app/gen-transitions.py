@@ -11,6 +11,7 @@ HEAD = """<!DOCTYPE html>
 :root{{--bg:#fff;--ink:#0b0b0c;--mute:#62626b;--line:#e4e4e7;--soft:#e4e4e7;--shine:#ffffff88;--acc:#2F5CFF;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}}
 :root[data-theme=dark]{{--bg:#0c0c0d;--ink:#f4f4f5;--mute:#a1a1aa;--line:#2a2a30;--soft:#2a2a30;--shine:#ffffff1a}}
 @media (prefers-color-scheme:dark){{:root:not([data-theme]){{--bg:#0c0c0d;--ink:#f4f4f5;--mute:#a1a1aa;--line:#2a2a30;--soft:#2a2a30;--shine:#ffffff1a}}}}
+@font-face{{font-family:"Satoshi";src:url("Satoshi-Variable.woff2") format("woff2");font-weight:300 900;font-display:swap}}
 *{{box-sizing:border-box}}
 html,body{{height:100%;margin:0}}
 body{{background:transparent;color:var(--ink);font:16px/1.5 Satoshi,"Instrument Sans",ui-sans-serif,system-ui,sans-serif;display:grid;place-items:center;overflow:hidden}}
