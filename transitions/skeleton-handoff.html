@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skeleton Handoff</title>
+<style>
+:root{--bg:#fff;--ink:#0b0b0c;--mute:#62626b;--line:#e4e4e7;--soft:#e4e4e7;--shine:#ffffff88;--acc:#2F5CFF;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+:root[data-theme=dark]{--bg:#0c0c0d;--ink:#f4f4f5;--mute:#a1a1aa;--line:#2a2a30;--soft:#2a2a30;--shine:#ffffff1a}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0c0c0d;--ink:#f4f4f5;--mute:#a1a1aa;--line:#2a2a30;--soft:#2a2a30;--shine:#ffffff1a}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:transparent;color:var(--ink);font:16px/1.5 Satoshi,"Instrument Sans",ui-sans-serif,system-ui,sans-serif;display:grid;place-items:center;overflow:hidden}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.hint{position:fixed;bottom:12px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute)}
+.ghost{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sk{position:relative;width:280px;height:120px}
+.sk .layer{position:absolute;inset:0;border-radius:14px;background:var(--bg);border:1px solid var(--line);padding:14px;display:flex;gap:12px}
+.sk .av{width:44px;height:44px;border-radius:50%;flex:none}
+.sk .lines{flex:1;display:flex;flex-direction:column;gap:8px;padding-top:4px;min-width:0}
+.sk .bar{height:10px;border-radius:6px;background:var(--soft)}
+.sk .skel .av{background:var(--soft)}
+.sk .skel::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(100deg,transparent 30%,var(--shine) 50%,transparent 70%);background-size:250% 100%;animation:shim 1.4s linear infinite}
+@keyframes shim{from{background-position:120% 0}to{background-position:-120% 0}}
+.sk .real .av{background:linear-gradient(135deg,#2F5CFF,#9db2ff)}
+.sk .real strong{font-size:15px;line-height:1.2}
+.sk .real small{color:var(--mute);font-size:13px;line-height:1.35}
+.sk .real{clip-path:inset(0 100% 0 0)}
+.sk .edge{position:absolute;top:0;bottom:0;left:0;width:60px;margin-left:-30px;background:linear-gradient(90deg,transparent,var(--shine),transparent);pointer-events:none;opacity:0}
+.sk.go .real{animation:rev .9s var(--ease) forwards}
+.sk.go .skel{animation:hide .9s var(--ease) forwards}
+.sk.go .edge{animation:edge .9s var(--ease) forwards}
+@keyframes rev{to{clip-path:inset(0 0 0 0)}}
+@keyframes hide{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
+@keyframes edge{0%{opacity:1;left:0}90%{opacity:1}100%{opacity:0;left:100%}}
+.corner{position:fixed;top:12px;right:12px}
+</style>
+</head>
+<body>
+<div class="sk" id="sk">
+  <div class="layer real"><div class="av"></div><div class="lines"><strong>Library v2 is live</strong><small>Synced from GitHub with new components.</small></div></div>
+  <div class="layer skel"><div class="av"></div><div class="lines"><div class="bar" style="width:60%"></div><div class="bar"></div><div class="bar" style="width:80%"></div></div></div>
+  <div class="edge"></div>
+</div>
+<button class="ghost corner" id="skb">Load</button>
+<script>
+/* Follows the UI/UX Library's light/dark toggle when embedded; otherwise uses the system setting. */
+try{const r=parent.document.documentElement;if(r!==document.documentElement){const s=()=>document.documentElement.dataset.theme=r.classList.contains('dark')?'dark':'light';s();new MutationObserver(s).observe(r,{attributes:true,attributeFilter:['class']})}}catch(e){}
+{
+const $=id=>document.getElementById(id);
+const sk=$('sk'),skb=$('skb');
+skb.onclick=()=>{const on=sk.classList.toggle('go');skb.textContent=on?'Reset':'Load'};
+}
+</script>
+</body>
+</html>

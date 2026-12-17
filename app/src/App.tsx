@@ -1,18 +1,20 @@
-import { ArrowUpRight, Check, Code2, Copy, Maximize2, Moon, RotateCcw, Search, Sun, X } from "lucide-react";
+import { ArrowUpRight, Check, Code2, Copy, Maximize2, Moon, MousePointer2, RotateCcw, Search, Sun, X } from "lucide-react";
 import { Component, type ReactNode, Suspense, lazy, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { BklitLogo } from "/home/claude/src/bklit-ui/apps/web/components/icons/bklit";
 import { CHART_TYPES, CHARTS } from "./bklit";
 import KokonutLogo from "./Logo";
 import { ITEMS, LOAD } from "./manifest";
+import TRANSITIONS from "./transitions.json";
 
 /* ---------- one list for every element, whatever its source ---------- */
 type Frame = { w: number; h: number; mode: "cover" | "contain" } | null;
 interface El {
-  id: string; source: "kokonut" | "bklit"; cat: string; chart?: string;
+  id: string; source: "kokonut" | "bklit" | "craft"; cat: string; chart?: string;
   title: string; desc: string; href: string; copy: string; code?: string;
   frame: Frame; render: () => ReactNode;
 }
 
+const REEL = "https://www.instagram.com/reel/Dg_YniKNg2k/";
 const KK_LAZY = Object.fromEntries(Object.entries(LOAD).map(([k, f]) => [k, lazy(f)]));
 const CHART_FRAMES: Record<string, { w: number; h: number }> = { cartesian: { w: 720, h: 420 }, compact: { w: 520, h: 440 }, wide: { w: 860, h: 440 } };
 
@@ -30,12 +32,19 @@ const ELEMENTS: El[] = [
     href: `https://bklit.com/charts/${c.chart}`, copy: c.code, code: c.code,
     frame: { ...(CHART_FRAMES[c.layout] ?? CHART_FRAMES.cartesian), mode: "contain" }, render: c.render,
   })),
+  // High-craft transitions from theecommguy's reel, each a standalone page in transitions/.
+  ...TRANSITIONS.map((t): El => ({
+    id: t.slug, source: "craft", cat: "transitions", title: t.title, desc: t.desc,
+    href: REEL, copy: t.code, code: t.code,
+    frame: { w: 420, h: 260, mode: "contain" },
+    render: () => <iframe className="block size-full border-0 bg-transparent" src={`transitions/${t.slug}.html`} title={t.title} />,
+  })),
 ];
 
 // Plain catalogue (no render functions) for library.json and the command line.
 (window as any).__library = ELEMENTS.map(({ render, frame, ...m }) => m);
 
-const CATS: [string, string][] = [["ai", "AI"], ["cards", "Cards"], ["inputs", "Inputs"], ["buttons", "Buttons"], ["texts", "Text"], ["backgrounds", "Backgrounds"], ["navigation", "Navigation"], ["feedback", "Feedback"], ["media", "Media"], ["charts", "Charts"], ["fonts", "Fonts"]];
+const CATS: [string, string][] = [["ai", "AI"], ["cards", "Cards"], ["inputs", "Inputs"], ["buttons", "Buttons"], ["texts", "Text"], ["backgrounds", "Backgrounds"], ["navigation", "Navigation"], ["feedback", "Feedback"], ["media", "Media"], ["transitions", "Transitions"], ["charts", "Charts"], ["fonts", "Fonts"]];
 
 /* ---------- Fontshare picks ---------- */
 interface Font { name: string; kind: string; min: number; max: number; slug: string }
@@ -135,7 +144,7 @@ function Card({ el, onOpen }: { el: El; onOpen: () => void }) {
         </div>
       </div>
       <div className="flex items-center gap-0.5 border-t py-1.5 pr-1.5 pl-4">
-        <span className="mr-1.5 shrink-0 opacity-70" title={el.source === "kokonut" ? "Kokonut UI" : "Bklit UI"}>{el.source === "kokonut" ? <KokonutLogo size={14} /> : <BklitLogo size={10} theme={document.documentElement.classList.contains("dark") ? "dark" : "light"} />}</span>
+        <span className="mr-1.5 shrink-0 opacity-70" title={el.source === "kokonut" ? "Kokonut UI" : el.source === "craft" ? "theecommguy (Instagram)" : "Bklit UI"}>{el.source === "kokonut" ? <KokonutLogo size={14} /> : el.source === "craft" ? <MousePointer2 size={13} /> : <BklitLogo size={10} theme={document.documentElement.classList.contains("dark") ? "dark" : "light"} />}</span>
         <h3 className="min-w-0 flex-1 truncate font-medium text-sm" title={el.desc}>{el.title}</h3>
         <IconBtn label={copied ? "Copied" : el.code ? "Copy code" : "Copy install command"} onClick={() => copy(el.copy)}>{copied ? <Check size={14} /> : <Copy size={14} />}</IconBtn>
         <a aria-label="Open original" className="grid size-8 shrink-0 place-items-center rounded-full text-neutral-400 hover:bg-neutral-100 hover:text-neutral-900 dark:hover:bg-neutral-800 dark:hover:text-neutral-100" href={el.href} rel="noopener" target="_blank" title="Open original"><ArrowUpRight size={15} /></a>

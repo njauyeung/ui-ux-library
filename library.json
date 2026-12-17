@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-18",
  "sources": {
   "Kokonut UI": {
    "site": "https://kokonutui.com",
@@ -8,6 +8,10 @@
   "Bklit UI": {
    "site": "https://bklit.com/charts",
    "license": "MIT (charts; Bklit Studio not included)"
+  },
+  "theecommguy": {
+   "site": "https://www.instagram.com/reel/Dg_YniKNg2k/",
+   "license": "Rebuilt from the reel's descriptions; plain HTML/CSS/JS in transitions/"
   }
  },
  "fonts": [
@@ -934,7 +938,7 @@
    "source": "Kokonut UI",
    "category": "navigation",
    "title": "Command Palette",
-   "description": "\u2318K command palette with nested pages, fuzzy matching and in-row progress for running actions.",
+   "description": "⌘K command palette with nested pages, fuzzy matching and in-row progress for running actions.",
    "original": "https://kokonutui.com/docs/navigation/action-search-bar",
    "install": "npx shadcn@latest add @kokonutui/action-search-bar"
   },
@@ -1267,7 +1271,7 @@
    "category": "charts",
    "chartType": "area-chart",
    "title": "Area Chart - Series Markers",
-   "description": "Scatter-style ring markers at each point \u2014 same styling as Scatter",
+   "description": "Scatter-style ring markers at each point — same styling as Scatter",
    "original": "https://bklit.com/charts/area-chart",
    "install": "npx shadcn@latest add @bklit/area-chart",
    "code": "<AreaChart data={chartData} xDataKey=\"date\">\n  <Grid horizontal />\n  <Area\n    dataKey=\"visitors\"\n    fill=\"var(--chart-line-primary)\"\n    fillOpacity={0.35}\n    showMarkers\n    markers={{ radius: 5, ringGap: 2, strokeWidth: 2 }}\n  />\n  <XAxis tickMode=\"data\" />\n  <ChartTooltip />\n</AreaChart>"
@@ -1476,7 +1480,7 @@
    "category": "charts",
    "chartType": "bar-chart",
    "title": "Bar Chart - Positive & Negative",
-   "description": "Monthly profit and loss \u2014 bars grow up or down from a highlighted zero line",
+   "description": "Monthly profit and loss — bars grow up or down from a highlighted zero line",
    "original": "https://bklit.com/charts/bar-chart",
    "install": "npx shadcn@latest add @bklit/bar-chart",
    "code": "<BarChart margin={{ top: 8, right: 8, bottom: 40, left: 8 }} data={chartData} xDataKey=\"month\">\n  <Grid horizontal highlightRowValues={[0]} />\n  <Bar dataKey=\"profit\" lineCap={4} />\n  <BarXAxis />\n  <ChartTooltip />\n</BarChart>"
@@ -1684,7 +1688,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "candlestick-chart",
-   "title": "Candlestick Chart \u2013 Tooltip line matches candle",
+   "title": "Candlestick Chart – Tooltip line matches candle",
    "description": "Default palette (--chart-1 and --chart-5). The crosshair color follows the focused candle; no dot.",
    "original": "https://bklit.com/charts/candlestick-chart",
    "install": "npx shadcn@latest add @bklit/candlestick-chart",
@@ -1695,8 +1699,8 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "candlestick-chart",
-   "title": "Candlestick \u2013 Tooltip line matches candle",
-   "description": "Lime\u2013emerald and yellow\u2013red gradients. Crosshair color matches the focused candle (green/red); no dot.",
+   "title": "Candlestick – Tooltip line matches candle",
+   "description": "Lime–emerald and yellow–red gradients. Crosshair color matches the focused candle (green/red); no dot.",
    "original": "https://bklit.com/charts/candlestick-chart",
    "install": "npx shadcn@latest add @bklit/candlestick-chart",
    "code": "<LinearGradient from=\"var(--color-lime-400)\" id=\"candle-up\" to=\"var(--color-emerald-500)\" />\n<LinearGradient from=\"var(--color-yellow-400)\" id=\"candle-down\" to=\"var(--color-red-500)\" />\n<CandlestickChart data={ohlcData} margin={{ top: 8, right: 8, bottom: 40, left: 8 }} style={{ height: 320 }}>\n  <Candlestick\n    fadedOpacity={0.25}\n    negativeFill=\"url(#candle-down)\"\n    positiveFill=\"url(#candle-up)\"\n  />\n  <ChartTooltip\n    content={OHLCTooltipContent}\n    indicatorColor={(p) => (p.close >= p.open) ? \"var(--chart-positive)\" : \"var(--chart-negative)\"}\n    showDots={false}\n  />\n  <XAxis />\n</CandlestickChart>"
@@ -1706,7 +1710,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "candlestick-chart",
-   "title": "Candlestick \u2013 Chart 1 & 3",
+   "title": "Candlestick – Chart 1 & 3",
    "description": "Using --chart-1 and --chart-3 for a stronger contrast",
    "original": "https://bklit.com/charts/candlestick-chart",
    "install": "npx shadcn@latest add @bklit/candlestick-chart",
@@ -1717,8 +1721,8 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "candlestick-chart",
-   "title": "Candlestick \u2013 Lime to emerald, yellow to red",
-   "description": "Custom gradients: lime\u2013emerald for up, yellow\u2013red for down",
+   "title": "Candlestick – Lime to emerald, yellow to red",
+   "description": "Custom gradients: lime–emerald for up, yellow–red for down",
    "original": "https://bklit.com/charts/candlestick-chart",
    "install": "npx shadcn@latest add @bklit/candlestick-chart",
    "code": "<LinearGradient from=\"var(--color-lime-400)\" id=\"up\" to=\"var(--color-emerald-500)\" />\n<LinearGradient from=\"var(--color-yellow-400)\" id=\"down\" to=\"var(--color-red-500)\" />\n<CandlestickChart data={ohlcData} margin={{ top: 8, right: 8, bottom: 40, left: 8 }} style={{ height: 320 }}>\n  <Candlestick fadedOpacity={0.25} negativeFill=\"url(#down)\" positiveFill=\"url(#up)\" />\n  <ChartTooltip content={CandlestickTooltipContent} />\n  <XAxis />\n</CandlestickChart>"
@@ -1728,7 +1732,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "candlestick-chart",
-   "title": "Candlestick \u2013 Solid colors",
+   "title": "Candlestick – Solid colors",
    "description": "Solid emerald/red fills instead of gradients",
    "original": "https://bklit.com/charts/candlestick-chart",
    "install": "npx shadcn@latest add @bklit/candlestick-chart",
@@ -1739,7 +1743,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "candlestick-chart",
-   "title": "Candlestick \u2013 Pattern",
+   "title": "Candlestick – Pattern",
    "description": "Diagonal pattern overlay on candle bodies",
    "original": "https://bklit.com/charts/candlestick-chart",
    "install": "npx shadcn@latest add @bklit/candlestick-chart",
@@ -1750,7 +1754,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "candlestick-chart",
-   "title": "Candlestick \u2013 Tooltip only",
+   "title": "Candlestick – Tooltip only",
    "description": "Tooltip box without crosshair or dots",
    "original": "https://bklit.com/charts/candlestick-chart",
    "install": "npx shadcn@latest add @bklit/candlestick-chart",
@@ -1864,7 +1868,7 @@
    "description": "Click a country or marker to fly to it; the camera leans toward that side of the map",
    "original": "https://bklit.com/charts/choropleth-chart",
    "install": "npx shadcn@latest add @bklit/choropleth-chart",
-   "code": "const cities = [\n  { label: \"London\", coordinates: [-0.13, 51.51] },\n  { label: \"New York\", coordinates: [-74.01, 40.71] },\n  { label: \"Tokyo\", coordinates: [139.69, 35.69] },\n  { label: \"S\u00e3o Paulo\", coordinates: [-46.63, -23.55] },\n  { label: \"Sydney\", coordinates: [151.21, -33.87] },\n];\n\n<ChoroplethChart\n  aspectRatio=\"16 / 9\"\n  clickToZoom\n  data={geojson}\n  perspective={{ focus: { view: \"auto\", tilt: 24 } }}\n>\n  <ChoroplethGraticule stroke=\"var(--chart-grid)\" />\n  <ChoroplethFeatureComponent getFeatureColor={getVisitorColor} />\n  {cities.map((city) => (\n    <ChoroplethMarker key={city.label} {...city} />\n  ))}\n  <ChoroplethTooltip getFeatureValue={getVisitorValue} valueLabel=\"Visitors\" />\n</ChoroplethChart>"
+   "code": "const cities = [\n  { label: \"London\", coordinates: [-0.13, 51.51] },\n  { label: \"New York\", coordinates: [-74.01, 40.71] },\n  { label: \"Tokyo\", coordinates: [139.69, 35.69] },\n  { label: \"São Paulo\", coordinates: [-46.63, -23.55] },\n  { label: \"Sydney\", coordinates: [151.21, -33.87] },\n];\n\n<ChoroplethChart\n  aspectRatio=\"16 / 9\"\n  clickToZoom\n  data={geojson}\n  perspective={{ focus: { view: \"auto\", tilt: 24 } }}\n>\n  <ChoroplethGraticule stroke=\"var(--chart-grid)\" />\n  <ChoroplethFeatureComponent getFeatureColor={getVisitorColor} />\n  {cities.map((city) => (\n    <ChoroplethMarker key={city.label} {...city} />\n  ))}\n  <ChoroplethTooltip getFeatureValue={getVisitorValue} valueLabel=\"Visitors\" />\n</ChoroplethChart>"
   },
   {
    "id": "bklit-choropleth-chart--6",
@@ -1875,7 +1879,7 @@
    "description": "The whole map as one dot lattice, tilted back, fading out at the edges",
    "original": "https://bklit.com/charts/choropleth-chart",
    "install": "npx shadcn@latest add @bklit/choropleth-chart",
-   "code": "const cities = [\n  { label: \"London\", coordinates: [-0.13, 51.51] },\n  { label: \"New York\", coordinates: [-74.01, 40.71] },\n  { label: \"Tokyo\", coordinates: [139.69, 35.69] },\n  { label: \"S\u00e3o Paulo\", coordinates: [-46.63, -23.55] },\n  { label: \"Sydney\", coordinates: [151.21, -33.87] },\n];\n\n<ChoroplethChart\n  aspectRatio=\"16 / 9\"\n  clickToZoom\n  data={geojson}\n  focusMaxZoom={2}\n  perspective={{\n    overview: { tilt: 30 },\n    focus: { view: \"auto\", yaw: 10, tilt: 24 },\n  }}\n>\n  <ChoroplethDotGrid\n    edgeFade={20}\n    fadedOpacity={0.5}\n    getFeatureColor={getVisitorColor}\n    oceanOpacity={0.35}\n  />\n  {cities.map((city) => (\n    <ChoroplethMarker color=\"var(--chart-2)\" key={city.label} size={12} {...city} />\n  ))}\n  <ChoroplethTooltip getFeatureValue={getVisitorValue} valueLabel=\"Visitors\" />\n</ChoroplethChart>"
+   "code": "const cities = [\n  { label: \"London\", coordinates: [-0.13, 51.51] },\n  { label: \"New York\", coordinates: [-74.01, 40.71] },\n  { label: \"Tokyo\", coordinates: [139.69, 35.69] },\n  { label: \"São Paulo\", coordinates: [-46.63, -23.55] },\n  { label: \"Sydney\", coordinates: [151.21, -33.87] },\n];\n\n<ChoroplethChart\n  aspectRatio=\"16 / 9\"\n  clickToZoom\n  data={geojson}\n  focusMaxZoom={2}\n  perspective={{\n    overview: { tilt: 30 },\n    focus: { view: \"auto\", yaw: 10, tilt: 24 },\n  }}\n>\n  <ChoroplethDotGrid\n    edgeFade={20}\n    fadedOpacity={0.5}\n    getFeatureColor={getVisitorColor}\n    oceanOpacity={0.35}\n  />\n  {cities.map((city) => (\n    <ChoroplethMarker color=\"var(--chart-2)\" key={city.label} size={12} {...city} />\n  ))}\n  <ChoroplethTooltip getFeatureValue={getVisitorValue} valueLabel=\"Visitors\" />\n</ChoroplethChart>"
   },
   {
    "id": "bklit-choropleth-chart--7",
@@ -1886,7 +1890,7 @@
    "description": "The map swings from west to east as the pointer crosses it, over a static dot background",
    "original": "https://bklit.com/charts/choropleth-chart",
    "install": "npx shadcn@latest add @bklit/choropleth-chart",
-   "code": "const cities = [\n  { label: \"London\", coordinates: [-0.13, 51.51] },\n  { label: \"New York\", coordinates: [-74.01, 40.71] },\n  { label: \"Tokyo\", coordinates: [139.69, 35.69] },\n  { label: \"S\u00e3o Paulo\", coordinates: [-46.63, -23.55] },\n  { label: \"Sydney\", coordinates: [151.21, -33.87] },\n];\n\n<ChoroplethChart\n  aspectRatio=\"16 / 9\"\n  clickToZoom\n  data={geojson}\n  perspective={{\n    overview: { view: \"pointer\", yaw: 14, tilt: 18 },\n    focus: { view: \"auto\", tilt: 28 },\n  }}\n>\n  <ChoroplethBackground hideOnFocus pattern=\"dots\" />\n  <ChoroplethFeatureComponent fill=\"var(--chart-scale-02)\" />\n  {cities.map((city) => (\n    <ChoroplethMarker\n      color=\"var(--chart-1)\"\n      glow={6}\n      key={city.label}\n      pulse=\"always\"\n      shape=\"pin\"\n      size={10}\n      {...city}\n    />\n  ))}\n  <ChoroplethTooltip />\n</ChoroplethChart>"
+   "code": "const cities = [\n  { label: \"London\", coordinates: [-0.13, 51.51] },\n  { label: \"New York\", coordinates: [-74.01, 40.71] },\n  { label: \"Tokyo\", coordinates: [139.69, 35.69] },\n  { label: \"São Paulo\", coordinates: [-46.63, -23.55] },\n  { label: \"Sydney\", coordinates: [151.21, -33.87] },\n];\n\n<ChoroplethChart\n  aspectRatio=\"16 / 9\"\n  clickToZoom\n  data={geojson}\n  perspective={{\n    overview: { view: \"pointer\", yaw: 14, tilt: 18 },\n    focus: { view: \"auto\", tilt: 28 },\n  }}\n>\n  <ChoroplethBackground hideOnFocus pattern=\"dots\" />\n  <ChoroplethFeatureComponent fill=\"var(--chart-scale-02)\" />\n  {cities.map((city) => (\n    <ChoroplethMarker\n      color=\"var(--chart-1)\"\n      glow={6}\n      key={city.label}\n      pulse=\"always\"\n      shape=\"pin\"\n      size={10}\n      {...city}\n    />\n  ))}\n  <ChoroplethTooltip />\n</ChoroplethChart>"
   },
   {
    "id": "bklit-composed-chart--0",
@@ -1904,7 +1908,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "composed-chart",
-   "title": "Composed Chart \u2014 Bar + line",
+   "title": "Composed Chart — Bar + line",
    "description": "30 daily points with rounded SeriesBar tops (`radius`) and a smoothed revenue line",
    "original": "https://bklit.com/charts/composed-chart",
    "install": "npx shadcn@latest add @bklit/composed-chart",
@@ -1915,7 +1919,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "composed-chart",
-   "title": "Composed Chart \u2014 Pattern fills",
+   "title": "Composed Chart — Pattern fills",
    "description": "One SeriesBar with a fuchsia-400 diagonal pattern, one solid bar on theme colors; revenue line unchanged",
    "original": "https://bklit.com/charts/composed-chart",
    "install": "npx shadcn@latest add @bklit/composed-chart",
@@ -1926,7 +1930,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "composed-chart",
-   "title": "Composed Chart \u2014 Markers & dashed tail",
+   "title": "Composed Chart — Markers & dashed tail",
    "description": "Ring markers and a dashed projection on the run-rate line and area stroke",
    "original": "https://bklit.com/charts/composed-chart",
    "install": "npx shadcn@latest add @bklit/composed-chart",
@@ -1937,7 +1941,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "composed-chart",
-   "title": "Composed Chart \u2014 Price + volume crosshair",
+   "title": "Composed Chart — Price + volume crosshair",
    "description": "Candlesticks with a 5-day average over volume bars, and a finance-style crosshair: the price under the cursor pinned to the right axis",
    "original": "https://bklit.com/charts/composed-chart",
    "install": "npx shadcn@latest add @bklit/composed-chart",
@@ -1948,7 +1952,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "composed-chart",
-   "title": "Composed Chart \u2014 Scatter crosshair",
+   "title": "Composed Chart — Scatter crosshair",
    "description": "Raw daily signups with a 7-day mean and fitted trend, under a free-moving crosshair that reads the value on the left axis",
    "original": "https://bklit.com/charts/composed-chart",
    "install": "npx shadcn@latest add @bklit/composed-chart",
@@ -1959,7 +1963,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "composed-chart",
-   "title": "Composed Chart \u2014 Actuals + forecast band",
+   "title": "Composed Chart — Actuals + forecast band",
    "description": "Bars for the measured period, then a dashed forecast inside a widening confidence band",
    "original": "https://bklit.com/charts/composed-chart",
    "install": "npx shadcn@latest add @bklit/composed-chart",
@@ -1970,7 +1974,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "composed-chart",
-   "title": "Composed Chart \u2014 P&L + trade count",
+   "title": "Composed Chart — P&L + trade count",
    "description": "A profit / loss line that recolours across zero, with daily trades as bars on their own axis",
    "original": "https://bklit.com/charts/composed-chart",
    "install": "npx shadcn@latest add @bklit/composed-chart",
@@ -1981,7 +1985,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "composed-chart",
-   "title": "Composed Chart \u2014 Stacked bars + area, two axes",
+   "title": "Composed Chart — Stacked bars + area, two axes",
    "description": "Stacked channel bars on the left (domain fits the stack totals) and revenue as an area on the right",
    "original": "https://bklit.com/charts/composed-chart",
    "install": "npx shadcn@latest add @bklit/composed-chart",
@@ -1992,7 +1996,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "composed-chart",
-   "title": "Composed Chart \u2014 Sessions area + signup points",
+   "title": "Composed Chart — Sessions area + signup points",
    "description": "Sessions as a soft area on the left axis, individual signup days as ringed points on the right",
    "original": "https://bklit.com/charts/composed-chart",
    "install": "npx shadcn@latest add @bklit/composed-chart",
@@ -2172,7 +2176,7 @@
    "description": "Subscription phases per customer: patterned trials, gradient upgrades, Today chip that reveals last month, Week / Month zoom and a linked legend",
    "original": "https://bklit.com/charts/gantt-chart",
    "install": "npx shadcn@latest add @bklit/gantt-chart",
-   "code": "const config = {\n  trial: { label: \"Trialing\", pattern: \"diagonal-up\" },\n  active: { label: \"Active\", color: \"color-mix(in oklab, var(--chart-foreground) 38%, transparent)\" },\n  upgrade: { label: \"Upgraded\", gradient: { from: \"var(--chart-2)\", to: \"var(--chart-1)\" } },\n  paused: { label: \"Paused\", color: \"oklch(0.769 0.188 70.08 / 0.8)\" },\n  pastDue: { label: \"Past due\", color: \"oklch(0.637 0.237 25.331 / 0.8)\" },\n  scheduled: { label: \"Scheduled\", stroke: \"var(--chart-foreground)\", strokeStyle: \"dashed\" },\n} satisfies GanttConfig;\n\nconst [scale, setScale] = useState<GanttScaleName>(\"month\");\nconst [highlighted, setHighlighted] = useState<string | null>(null);\nconst items = ganttLegendItems(config);\n\n<div className=\"flex flex-wrap items-center justify-between gap-3 pb-4\">\n  <GanttScaleToggle value={scale} onValueChange={setScale} />\n  <Legend\n    className=\"flex-row\"\n    items={items}\n    onHoverChange={(i) => setHighlighted(i === null ? null : items[i].kind)}\n  >\n    <LegendItem className=\"flex items-center gap-1.5\">\n      <GanttLegendMarker config={config} />\n      <LegendLabel />\n    </LegendItem>\n  </Legend>\n</div>\n\n<GanttChart\n  data={subscriptions}\n  config={config}\n  scale={scale}\n  onScaleChange={setScale}\n  highlightedKind={highlighted}\n>\n  <GanttLabels title=\"Customer\">\n    {(row) => (\n      <>\n        <GanttLabel>{row.name}</GanttLabel>\n        <GanttLabelDescription>{row.datum.plan} \u00b7 {row.datum.price}/mo</GanttLabelDescription>\n      </>\n    )}\n  </GanttLabels>\n  <GanttAxis position=\"top\" />\n  <GanttToday />\n  <GanttGrid />\n  <GanttBars\n    endLabel={({ datum }) => (datum.endsAt ? `Ends ${format(datum.endsAt)}` : null)}\n    notches={({ datum }) => renewalsOf(datum)}\n  />\n  <GanttAxis position=\"bottom\" />\n  <GanttTooltip />\n</GanttChart>\n"
+   "code": "const config = {\n  trial: { label: \"Trialing\", pattern: \"diagonal-up\" },\n  active: { label: \"Active\", color: \"color-mix(in oklab, var(--chart-foreground) 38%, transparent)\" },\n  upgrade: { label: \"Upgraded\", gradient: { from: \"var(--chart-2)\", to: \"var(--chart-1)\" } },\n  paused: { label: \"Paused\", color: \"oklch(0.769 0.188 70.08 / 0.8)\" },\n  pastDue: { label: \"Past due\", color: \"oklch(0.637 0.237 25.331 / 0.8)\" },\n  scheduled: { label: \"Scheduled\", stroke: \"var(--chart-foreground)\", strokeStyle: \"dashed\" },\n} satisfies GanttConfig;\n\nconst [scale, setScale] = useState<GanttScaleName>(\"month\");\nconst [highlighted, setHighlighted] = useState<string | null>(null);\nconst items = ganttLegendItems(config);\n\n<div className=\"flex flex-wrap items-center justify-between gap-3 pb-4\">\n  <GanttScaleToggle value={scale} onValueChange={setScale} />\n  <Legend\n    className=\"flex-row\"\n    items={items}\n    onHoverChange={(i) => setHighlighted(i === null ? null : items[i].kind)}\n  >\n    <LegendItem className=\"flex items-center gap-1.5\">\n      <GanttLegendMarker config={config} />\n      <LegendLabel />\n    </LegendItem>\n  </Legend>\n</div>\n\n<GanttChart\n  data={subscriptions}\n  config={config}\n  scale={scale}\n  onScaleChange={setScale}\n  highlightedKind={highlighted}\n>\n  <GanttLabels title=\"Customer\">\n    {(row) => (\n      <>\n        <GanttLabel>{row.name}</GanttLabel>\n        <GanttLabelDescription>{row.datum.plan} · {row.datum.price}/mo</GanttLabelDescription>\n      </>\n    )}\n  </GanttLabels>\n  <GanttAxis position=\"top\" />\n  <GanttToday />\n  <GanttGrid />\n  <GanttBars\n    endLabel={({ datum }) => (datum.endsAt ? `Ends ${format(datum.endsAt)}` : null)}\n    notches={({ datum }) => renewalsOf(datum)}\n  />\n  <GanttAxis position=\"bottom\" />\n  <GanttTooltip />\n</GanttChart>\n"
   },
   {
    "id": "bklit-gantt-chart--1",
@@ -2180,10 +2184,10 @@
    "category": "charts",
    "chartType": "gantt-chart",
    "title": "Gantt Chart - Dependencies & progress",
-   "description": "A project plan: finish \u2192 start step links with curved or angled corners, progress fills, weekend bands, a code-freeze deadline and a dashed grid that fades at the edges",
+   "description": "A project plan: finish → start step links with curved or angled corners, progress fills, weekend bands, a code-freeze deadline and a dashed grid that fades at the edges",
    "original": "https://bklit.com/charts/gantt-chart",
    "install": "npx shadcn@latest add @bklit/gantt-chart",
-   "code": "const config = {\n  research: { label: \"Research\", color: \"var(--chart-3)\" },\n  design: { label: \"Design\", color: \"var(--chart-2)\" },\n  build: { label: \"Build\", color: \"var(--chart-1)\" },\n  qa: { label: \"QA\", color: \"var(--chart-4)\" },\n  launch: { label: \"Launch\", gradient: { from: \"var(--chart-4)\", to: \"var(--chart-5)\" } },\n} satisfies GanttConfig;\n\n// Each task: { id, name, start, end, progress: 0\u20131, dependencies: [\"id\" | { id, type: \"SS\" }] }\n\n<GanttChart data={tasks} config={config}>\n  <GanttLabels title=\"Task\" width={200} />\n  <GanttAxis position=\"top\" />\n  <GanttToday />\n  <GanttWeekends />\n  <GanttGrid fadeVertical strokeDasharray=\"3 3\" />\n  <GanttDeadline date={freeze} fillType=\"gradient\" label=\"Code freeze\" />\n  <GanttDependencies curve=\"step\" corner=\"round\" strokeDasharray=\"4 4\" />\n  <GanttBars radius={11} track={false} startLabel={false} />\n  <GanttAxis position=\"bottom\" />\n  <GanttTooltip />\n</GanttChart>"
+   "code": "const config = {\n  research: { label: \"Research\", color: \"var(--chart-3)\" },\n  design: { label: \"Design\", color: \"var(--chart-2)\" },\n  build: { label: \"Build\", color: \"var(--chart-1)\" },\n  qa: { label: \"QA\", color: \"var(--chart-4)\" },\n  launch: { label: \"Launch\", gradient: { from: \"var(--chart-4)\", to: \"var(--chart-5)\" } },\n} satisfies GanttConfig;\n\n// Each task: { id, name, start, end, progress: 0–1, dependencies: [\"id\" | { id, type: \"SS\" }] }\n\n<GanttChart data={tasks} config={config}>\n  <GanttLabels title=\"Task\" width={200} />\n  <GanttAxis position=\"top\" />\n  <GanttToday />\n  <GanttWeekends />\n  <GanttGrid fadeVertical strokeDasharray=\"3 3\" />\n  <GanttDeadline date={freeze} fillType=\"gradient\" label=\"Code freeze\" />\n  <GanttDependencies curve=\"step\" corner=\"round\" strokeDasharray=\"4 4\" />\n  <GanttBars radius={11} track={false} startLabel={false} />\n  <GanttAxis position=\"bottom\" />\n  <GanttTooltip />\n</GanttChart>"
   },
   {
    "id": "bklit-gantt-chart--2",
@@ -2234,7 +2238,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "gauge-chart",
-   "title": "Gauge \u2014 classic notches",
+   "title": "Gauge — classic notches",
    "description": "Notch arc with PieCenter-style NumberFlow, theme fills, optional patterns in defs, and separate active / inactive arc gradients when enabled.",
    "original": "https://bklit.com/charts/gauge-chart",
    "install": "npx shadcn@latest add @bklit/gauge-chart",
@@ -2245,7 +2249,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "gauge-chart",
-   "title": "Gauge \u2014 dial with ruler",
+   "title": "Gauge — dial with ruler",
    "description": "Fine notches over an inner scale. Ticks brighten as the fill sweeps past them; majors every 10%.",
    "original": "https://bklit.com/charts/gauge-chart",
    "install": "npx shadcn@latest add @bklit/gauge-chart",
@@ -2256,7 +2260,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "gauge-chart",
-   "title": "Gauge \u2014 gradient needle",
+   "title": "Gauge — gradient needle",
    "description": "A tapered needle that fades in toward its tip, floating clear of the center label. Sweeps in sync with the fill.",
    "original": "https://bklit.com/charts/gauge-chart",
    "install": "npx shadcn@latest add @bklit/gauge-chart",
@@ -2267,7 +2271,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "gauge-chart",
-   "title": "Gauge \u2014 triangle needle",
+   "title": "Gauge — triangle needle",
    "description": "Slim acute-triangle pointer.",
    "original": "https://bklit.com/charts/gauge-chart",
    "install": "npx shadcn@latest add @bklit/gauge-chart",
@@ -2278,7 +2282,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "gauge-chart",
-   "title": "Gauge \u2014 polygon needle",
+   "title": "Gauge — polygon needle",
    "description": "Slender diamond pointer with a long tail, no ruler.",
    "original": "https://bklit.com/charts/gauge-chart",
    "install": "npx shadcn@latest add @bklit/gauge-chart",
@@ -2289,7 +2293,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "gauge-chart",
-   "title": "Gauge \u2014 solid arc, outer ruler, red zone",
+   "title": "Gauge — solid arc, outer ruler, red zone",
    "description": "One rounded stroke instead of notches. Ruler rings the outside with end labels; a zone band marks the red line and a short line needle sits just inside the ring.",
    "original": "https://bklit.com/charts/gauge-chart",
    "install": "npx shadcn@latest add @bklit/gauge-chart",
@@ -2300,7 +2304,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "gauge-chart",
-   "title": "Gauge \u2014 speedometer: glow, zone fill, progress dots",
+   "title": "Gauge — speedometer: glow, zone fill, progress dots",
    "description": "Dense notches that switch to the zone colour past 80%, a soft glow on the lit notches, and rings of dots that light up behind the fill.",
    "original": "https://bklit.com/charts/gauge-chart",
    "install": "npx shadcn@latest add @bklit/gauge-chart",
@@ -2311,7 +2315,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "gauge-chart",
-   "title": "Gauge \u2014 conic sector, progress ring, labelled ruler",
+   "title": "Gauge — conic sector, progress ring, labelled ruler",
    "description": "No track: a conic-gradient wedge brightens toward the value, a thin ring traces progress, the ruler is labelled in real units, and a disc frames the readout.",
    "original": "https://bklit.com/charts/gauge-chart",
    "install": "npx shadcn@latest add @bklit/gauge-chart",
@@ -2322,7 +2326,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "gauge-chart",
-   "title": "Gauge \u2014 radial gradient sector",
+   "title": "Gauge — radial gradient sector",
    "description": "Sector filled with a radial gradient that glows toward the rim, under a thin solid arc and a line needle.",
    "original": "https://bklit.com/charts/gauge-chart",
    "install": "npx shadcn@latest add @bklit/gauge-chart",
@@ -2333,8 +2337,8 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "gauge-chart",
-   "title": "Gauge \u2014 patterned sector",
-   "description": "Any SVG paint works as the sector colour \u2014 here a PatternPreset passed as a child, with a progress ring outside.",
+   "title": "Gauge — patterned sector",
+   "description": "Any SVG paint works as the sector colour — here a PatternPreset passed as a child, with a progress ring outside.",
    "original": "https://bklit.com/charts/gauge-chart",
    "install": "npx shadcn@latest add @bklit/gauge-chart",
    "code": "<Gauge\n  arcStyle=\"none\"\n  centerValue={41}\n  defaultLabel=\"Storage used\"\n  formatOptions={{ maximumFractionDigits: 0 }}\n  progressRing\n  sector={{ gradient: \"none\", color: \"url(#gauge-sector-pattern)\", innerRadius: 0.5, opacity: 1 }}\n  suffix=\"%\"\n  value={41}\n>\n  <PatternPreset color=\"var(--chart-1)\" id=\"gauge-sector-pattern\" preset=\"diagonal-up\" />\n</Gauge>"
@@ -2344,7 +2348,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "gauge-chart",
-   "title": "Gauge \u2014 progress dots",
+   "title": "Gauge — progress dots",
    "description": "Just dots: concentric rings that light up to the value, fading toward the centre, with a progress ring to anchor the sweep.",
    "original": "https://bklit.com/charts/gauge-chart",
    "install": "npx shadcn@latest add @bklit/gauge-chart",
@@ -2355,8 +2359,8 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "gauge-chart",
-   "title": "Gauge \u2014 tight arc, filleted corners",
-   "description": "No spacing between notches, 7px corner radius, custom sweep from 140\u00b0 to 400\u00b0.",
+   "title": "Gauge — tight arc, filleted corners",
+   "description": "No spacing between notches, 7px corner radius, custom sweep from 140° to 400°.",
    "original": "https://bklit.com/charts/gauge-chart",
    "install": "npx shadcn@latest add @bklit/gauge-chart",
    "code": "<Gauge\n  centerValue={428_000}\n  defaultLabel=\"ARR run rate\"\n  endAngle={400}\n  formatOptions={{ style: \"currency\", currency: \"USD\", maximumFractionDigits: 0 }}\n  inactiveFillOpacity={0.4}\n  notchCornerRadius={7}\n  spacing={0}\n  startAngle={140}\n  value={66}\n/>"
@@ -2366,7 +2370,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "gauge-chart",
-   "title": "Gauge \u2014 dual arc gradients",
+   "title": "Gauge — dual arc gradients",
    "description": "Foreground and background notches each get their own hex ramp along the arc (requires useGradient).",
    "original": "https://bklit.com/charts/gauge-chart",
    "install": "npx shadcn@latest add @bklit/gauge-chart",
@@ -2377,7 +2381,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "gauge-chart",
-   "title": "Gauge \u2014 pattern foreground, dim solid track",
+   "title": "Gauge — pattern foreground, dim solid track",
    "description": "Diagonal-up PatternPreset on active notches; inactive track uses `chart-1` at 0.4 fill opacity.",
    "original": "https://bklit.com/charts/gauge-chart",
    "install": "npx shadcn@latest add @bklit/gauge-chart",
@@ -2388,8 +2392,8 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "gauge-chart",
-   "title": "Gauge \u2014 sparse ring, quarter sweep",
-   "description": "Fewer notches, wide spacing, sharp corners, 90\u00b0 \u2192 270\u00b0 sweep \u2014 reads like a progress ring segment.",
+   "title": "Gauge — sparse ring, quarter sweep",
+   "description": "Fewer notches, wide spacing, sharp corners, 90° → 270° sweep — reads like a progress ring segment.",
    "original": "https://bklit.com/charts/gauge-chart",
    "install": "npx shadcn@latest add @bklit/gauge-chart",
    "code": "<Gauge\n  centerValue={12}\n  defaultLabel=\"Active squads\"\n  endAngle={270}\n  formatOptions={{ maximumFractionDigits: 0 }}\n  inactiveFillOpacity={0.4}\n  spacing={60}\n  startAngle={90}\n  totalNotches={33}\n  value={66}\n/>"
@@ -2399,8 +2403,8 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "gauge-chart",
-   "title": "Gauge \u2014 same density, bottom half sweep",
-   "description": "Same notch layout as the sparse ring example, but the arc runs 180\u00b0 \u2192 360\u00b0 (lower semicircle emphasis).",
+   "title": "Gauge — same density, bottom half sweep",
+   "description": "Same notch layout as the sparse ring example, but the arc runs 180° → 360° (lower semicircle emphasis).",
    "original": "https://bklit.com/charts/gauge-chart",
    "install": "npx shadcn@latest add @bklit/gauge-chart",
    "code": "<Gauge\n  centerValue={12}\n  defaultLabel=\"Active squads\"\n  endAngle={360}\n  formatOptions={{ maximumFractionDigits: 0 }}\n  inactiveFillOpacity={0.4}\n  spacing={60}\n  startAngle={180}\n  totalNotches={33}\n  value={66}\n/>"
@@ -2410,7 +2414,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "gauge-chart",
-   "title": "Gauge \u2014 flipped sweep (270\u00b0 \u2192 450\u00b0)",
+   "title": "Gauge — flipped sweep (270° → 450°)",
    "description": "Same spacing and notch count as the quarter sweep, rotated so the gap sits on the opposite side of the ring.",
    "original": "https://bklit.com/charts/gauge-chart",
    "install": "npx shadcn@latest add @bklit/gauge-chart",
@@ -2421,8 +2425,8 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "gauge-chart",
-   "title": "Gauge \u2014 soft fillets, full depth",
-   "description": "Default notch length with an 8px corner radius \u2014 smooth joints without going fully pill-shaped.",
+   "title": "Gauge — soft fillets, full depth",
+   "description": "Default notch length with an 8px corner radius — smooth joints without going fully pill-shaped.",
    "original": "https://bklit.com/charts/gauge-chart",
    "install": "npx shadcn@latest add @bklit/gauge-chart",
    "code": "<Gauge\n  centerValue={428_000}\n  defaultLabel=\"ARR run rate\"\n  formatOptions={{ style: \"currency\", currency: \"USD\", maximumFractionDigits: 0 }}\n  inactiveFillOpacity={0.4}\n  notchCornerRadius={8}\n  notchLengthPercent={100}\n  spacing={25}\n  value={66}\n/>"
@@ -2432,8 +2436,8 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "gauge-chart",
-   "title": "Gauge \u2014 short notches, bold corners",
-   "description": "Radial depth at 38% with a 12px fillet \u2014 stubbier ticks that still read soft at the tips.",
+   "title": "Gauge — short notches, bold corners",
+   "description": "Radial depth at 38% with a 12px fillet — stubbier ticks that still read soft at the tips.",
    "original": "https://bklit.com/charts/gauge-chart",
    "install": "npx shadcn@latest add @bklit/gauge-chart",
    "code": "<Gauge\n  centerValue={428_000}\n  defaultLabel=\"ARR run rate\"\n  formatOptions={{ style: \"currency\", currency: \"USD\", maximumFractionDigits: 0 }}\n  inactiveFillOpacity={0.4}\n  notchCornerRadius={12}\n  notchLengthPercent={38}\n  spacing={25}\n  value={66}\n/>"
@@ -2443,7 +2447,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "gauge-chart",
-   "title": "Gauge \u2014 near-circular notches",
+   "title": "Gauge — near-circular notches",
    "description": "Full default depth with a 22px corner radius (geometry-clamped) for a capsule / almost-round look.",
    "original": "https://bklit.com/charts/gauge-chart",
    "install": "npx shadcn@latest add @bklit/gauge-chart",
@@ -2454,8 +2458,8 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "gauge-chart",
-   "title": "Gauge \u2014 linear notch track",
-   "description": "Horizontal notch bar via orientation=\"linear\" \u2014 same fill model as the arc gauge, responsive parent width.",
+   "title": "Gauge — linear notch track",
+   "description": "Horizontal notch bar via orientation=\"linear\" — same fill model as the arc gauge, responsive parent width.",
    "original": "https://bklit.com/charts/gauge-chart",
    "install": "npx shadcn@latest add @bklit/gauge-chart",
    "code": "<Gauge\n  orientation=\"linear\"\n  value={72}\n  totalNotches={72}\n  spacing={0}\n  notchCornerRadius={3}\n  notchLengthPercent={38}\n  inactiveFillOpacity={0.4}\n  useGradient\n/>"
@@ -2465,8 +2469,8 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "gauge-chart",
-   "title": "Gauge \u2014 linear with label below",
-   "description": "Optional centerValue and labelPlacement for linear gauges \u2014 same placement model as chart legend.",
+   "title": "Gauge — linear with label below",
+   "description": "Optional centerValue and labelPlacement for linear gauges — same placement model as chart legend.",
    "original": "https://bklit.com/charts/gauge-chart",
    "install": "npx shadcn@latest add @bklit/gauge-chart",
    "code": "<Gauge\n  orientation=\"linear\"\n  value={72}\n  centerValue={428_000}\n  defaultLabel=\"ARR run rate\"\n  labelPlacement=\"bottom\"\n  labelAlign=\"center\"\n  formatOptions={{ style: \"currency\", currency: \"USD\", maximumFractionDigits: 0 }}\n  totalNotches={72}\n  spacing={0}\n  notchCornerRadius={3}\n  inactiveFillOpacity={0.4}\n  useGradient\n/>"
@@ -2476,7 +2480,7 @@
    "source": "Bklit UI",
    "category": "charts",
    "chartType": "gauge-chart",
-   "title": "Gauge \u2014 linear dual gradients",
+   "title": "Gauge — linear dual gradients",
    "description": "Active and inactive notches each interpolate along their own hex ramp when useGradient is enabled.",
    "original": "https://bklit.com/charts/gauge-chart",
    "install": "npx shadcn@latest add @bklit/gauge-chart",
@@ -2543,7 +2547,7 @@
    "category": "charts",
    "chartType": "heatmap-chart",
    "title": "Heatmap Chart - Dashed Separators",
-   "description": "Quarter separators without a Y axis \u2014 dashed lines with vertical fade (six months)",
+   "description": "Quarter separators without a Y axis — dashed lines with vertical fade (six months)",
    "original": "https://bklit.com/charts/heatmap-chart",
    "install": "npx shadcn@latest add @bklit/heatmap-chart",
    "code": "<HeatmapChart data={data} gap={3} layout=\"fluid\">\n  <HeatmapCells />\n  <HeatmapSeparator\n    groupBy=\"quarter\"\n    showLabels\n    spacing={12}\n    startOffset={14}\n    strokeStyle=\"dashed\"\n    strokeDasharray=\"3,5\"\n    stroke=\"var(--muted)\"\n    gradient={{\n      from: \"var(--muted)\",\n      via: \"var(--muted)\",\n      to: \"var(--muted)\",\n      fromOpacity: 0,\n      viaOpacity: 1,\n      toOpacity: 0,\n    }}\n  />\n  <HeatmapXAxis />\n  <HeatmapTooltip />\n</HeatmapChart>\n<HeatmapLegend align=\"center\" gap={3} />"
@@ -2587,7 +2591,7 @@
    "category": "charts",
    "chartType": "heatmap-chart",
    "title": "Heatmap Chart - Monday Start",
-   "description": "Week starts on Monday with M\u2013S labels and faded weekend rows (six months)",
+   "description": "Week starts on Monday with M–S labels and faded weekend rows (six months)",
    "original": "https://bklit.com/charts/heatmap-chart",
    "install": "npx shadcn@latest add @bklit/heatmap-chart",
    "code": "import { buildHeatmapRowOpacity } from \"@bklitui/ui/charts\";\n\nconst weekendOpacity = buildHeatmapRowOpacity((row) => row >= 5, 0.35);\n\n<HeatmapChart data={data} gap={3} layout=\"fluid\" weekStartDay={1}>\n  <HeatmapCells rowOpacity={weekendOpacity} />\n  <HeatmapXAxis />\n  <HeatmapYAxis\n    tickFilter=\"all\"\n    labelFormat=\"initial\"\n    rowOpacity={weekendOpacity}\n  />\n  <HeatmapTooltip />\n</HeatmapChart>\n<HeatmapLegend align=\"center\" gap={3} />"
@@ -2609,7 +2613,7 @@
    "category": "charts",
    "chartType": "line-chart",
    "title": "Line Chart - Trio with Brush",
-   "description": "Three Catmull\u2013Rom series on a dot background with a top legend and brush zoom \u2014 matches the Studio trio preset.",
+   "description": "Three Catmull–Rom series on a dot background with a top legend and brush zoom — matches the Studio trio preset.",
    "original": "https://bklit.com/charts/line-chart",
    "install": "npx shadcn@latest add @bklit/line-chart",
    "code": "import { curveCatmullRom } from \"d3-shape\";\nimport {\n  Background,\n  ChartBrush,\n  ChartBrushLayout,\n  ChartLegend,\n  ChartTooltip,\n  Line,\n  LineChart,\n  XAxis,\n} from \"@bklitui/ui/charts\";\n\n<ChartBrushLayout data={chartData} enabled height={72} brushStrip={...}>\n  {(brushLayout) => (\n    <LineChart data={chartData} xDomain={brushLayout.xDomain} tweenYDomainOnXDomainChange>\n      <Background pattern=\"dots\" opacity={0.85} />\n      <Line dataKey=\"desktop\" curve={curveCatmullRom} fadeEdges stroke=\"var(--chart-1)\" strokeWidth={2} />\n      <Line dataKey=\"mobile\" curve={curveCatmullRom} fadeEdges stroke=\"var(--chart-2)\" strokeWidth={2} />\n      <Line dataKey=\"tablet\" curve={curveCatmullRom} fadeEdges stroke=\"var(--chart-3)\" strokeWidth={2} />\n      <XAxis />\n      <ChartTooltip />\n    </LineChart>\n  )}\n</ChartBrushLayout>"
@@ -2645,7 +2649,7 @@
    "description": "Custom markers to annotate key events",
    "original": "https://bklit.com/charts/line-chart",
    "install": "npx shadcn@latest add @bklit/line-chart",
-   "code": "const markers = [\n  { date: new Date(2024, 2, 1), icon: \"\ud83d\ude80\", title: \"v2.0 Launch\" },\n  { date: new Date(2024, 4, 1), icon: \"\ud83d\udcc8\", title: \"Marketing Push\" },\n];\n\n<LineChart margin={{ top: 8, right: 8, bottom: 40, left: 8 }} data={chartData}>\n  <Grid horizontal />\n  <Line dataKey=\"desktop\" strokeWidth={2} />\n  <ChartMarkers items={markers} />\n  <ChartTooltip />\n</LineChart>"
+   "code": "const markers = [\n  { date: new Date(2024, 2, 1), icon: \"🚀\", title: \"v2.0 Launch\" },\n  { date: new Date(2024, 4, 1), icon: \"📈\", title: \"Marketing Push\" },\n];\n\n<LineChart margin={{ top: 8, right: 8, bottom: 40, left: 8 }} data={chartData}>\n  <Grid horizontal />\n  <Line dataKey=\"desktop\" strokeWidth={2} />\n  <ChartMarkers items={markers} />\n  <ChartTooltip />\n</LineChart>"
   },
   {
    "id": "bklit-line-chart--4",
@@ -2730,7 +2734,7 @@
    "category": "charts",
    "chartType": "line-chart",
    "title": "Line Chart - Dashed Tail",
-   "description": "Curved dashed segment from a chosen index \u2014 useful for incomplete periods",
+   "description": "Curved dashed segment from a chosen index — useful for incomplete periods",
    "original": "https://bklit.com/charts/line-chart",
    "install": "npx shadcn@latest add @bklit/line-chart",
    "code": "<LineChart data={chartData} xDataKey=\"date\">\n  <Grid horizontal />\n  <Line\n    dataKey=\"visitors\"\n    dashArray=\"6,4\"\n    dashFromIndex={5}\n    stroke=\"var(--chart-line-primary)\"\n    strokeWidth={2.5}\n  />\n  <XAxis tickMode=\"data\" />\n  <ChartTooltip />\n</LineChart>"
@@ -3005,7 +3009,7 @@
    "category": "charts",
    "chartType": "live-line-chart",
    "title": "Live Line - Line Only",
-   "description": "No area fill \u2014 simple line and live dot",
+   "description": "No area fill — simple line and live dot",
    "original": "https://bklit.com/charts/live-line-chart",
    "install": "npx shadcn@latest add @bklit/live-line-chart",
    "code": "<LiveLineChart margin={{ top: 8, right: 8, bottom: 40, left: 8 }} data={data} value={value} window={28}>\n  <LiveLine dataKey=\"value\" fill={false} stroke=\"var(--chart-1)\" formatValue={formatUsd} />\n  <LiveXAxis />\n  <LiveYAxis position=\"left\" formatValue={formatUsd} />\n</LiveLineChart>"
@@ -3261,7 +3265,7 @@
    "description": "24-hour clock of stacked dot columns per 15-minute bin up to your local time, with yesterday ghosted for the rest of the day and a scrubber that follows the pointer",
    "original": "https://bklit.com/charts/radial-chart",
    "install": "npx shadcn@latest add @bklit/radial-chart",
-   "code": "const series = [\n  { dataKey: \"merged\", label: \"Merged\", color: \"var(--chart-1)\", rampFrom: 0.4 },\n  { dataKey: \"ready\", label: \"Ready for merge\", color: \"var(--chart-2)\" },\n  { dataKey: \"draft\", label: \"Draft\", color: \"var(--chart-3)\", emphasize: true },\n];\n\n<RadialChart data={chartData} xDataKey=\"time\" series={series}>\n  <RadialAxis />\n  <RadialDotBar\n    ghostDataKey=\"yesterday\"\n    annotations={[{ index: 8, label: \"02:14\", color: \"var(--chart-3)\" }]}\n  />\n  <RadialScrubber />\n  <RadialCenter>\n    {({ datum, isFuture, totals, values, label }) => {\n      // Today vs yesterday over the same bins: a count, not a rate\n      let merged = totals.merged;\n      let delta = merged - yesterdayMergedSoFar;\n      let caption = `merged by ${nowLabel}`;\n      if (datum) {\n        merged = isFuture ? datum.yesterdayMerged : values.merged;\n        delta = isFuture ? null : merged - datum.yesterdayMerged;\n        caption = isFuture ? `merged at ${label} yesterday` : `merged at ${label}`;\n      }\n      return (\n        <>\n          <ChartStatFlow value={merged} label={caption} />\n          {delta !== null && (\n            <span style={{ color: delta < 0 ? \"var(--chart-negative)\" : \"var(--chart-positive)\" }}>\n              {delta < 0 ? \"\u2212\" : \"+\"}\n              {Math.abs(delta).toLocaleString()} vs yesterday\n            </span>\n          )}\n        </>\n      );\n    }}\n  </RadialCenter>\n  <RadialLegend />\n</RadialChart>"
+   "code": "const series = [\n  { dataKey: \"merged\", label: \"Merged\", color: \"var(--chart-1)\", rampFrom: 0.4 },\n  { dataKey: \"ready\", label: \"Ready for merge\", color: \"var(--chart-2)\" },\n  { dataKey: \"draft\", label: \"Draft\", color: \"var(--chart-3)\", emphasize: true },\n];\n\n<RadialChart data={chartData} xDataKey=\"time\" series={series}>\n  <RadialAxis />\n  <RadialDotBar\n    ghostDataKey=\"yesterday\"\n    annotations={[{ index: 8, label: \"02:14\", color: \"var(--chart-3)\" }]}\n  />\n  <RadialScrubber />\n  <RadialCenter>\n    {({ datum, isFuture, totals, values, label }) => {\n      // Today vs yesterday over the same bins: a count, not a rate\n      let merged = totals.merged;\n      let delta = merged - yesterdayMergedSoFar;\n      let caption = `merged by ${nowLabel}`;\n      if (datum) {\n        merged = isFuture ? datum.yesterdayMerged : values.merged;\n        delta = isFuture ? null : merged - datum.yesterdayMerged;\n        caption = isFuture ? `merged at ${label} yesterday` : `merged at ${label}`;\n      }\n      return (\n        <>\n          <ChartStatFlow value={merged} label={caption} />\n          {delta !== null && (\n            <span style={{ color: delta < 0 ? \"var(--chart-negative)\" : \"var(--chart-positive)\" }}>\n              {delta < 0 ? \"−\" : \"+\"}\n              {Math.abs(delta).toLocaleString()} vs yesterday\n            </span>\n          )}\n        </>\n      );\n    }}\n  </RadialCenter>\n  <RadialLegend />\n</RadialChart>"
   },
   {
    "id": "bklit-radial-chart--1",
@@ -3294,7 +3298,7 @@
    "description": "This year's daily San Francisco temperature up to today, over record and normal ranges as radial bands, after d3's radial area chart",
    "original": "https://bklit.com/charts/radial-chart",
    "install": "npx shadcn@latest add @bklit/radial-chart",
-   "code": "const series = [\n  { dataKey: \"temp\", label: \"2026\", color: \"var(--chart-1)\" },\n];\n\n<RadialChart\n  angleType=\"time\"\n  data={days}\n  xDataKey=\"date\"\n  series={series}\n  trackNow\n  valueKeys={[\"minmin\", \"maxmax\"]}\n  minValue=\"auto\"\n  maxValue=\"auto\"\n  niceValues={false}\n>\n  <RadialAxis showCircle={false} valueTicks={4} valueTickFormat={(v) => `${v}\u00b0F`} />\n  {/* Record extremes */}\n  <RadialArea\n    dataKey=\"maxmax\"\n    baseDataKey=\"minmin\"\n    color=\"var(--chart-1)\"\n    fillOpacity={0.14}\n    rampFrom={1}\n    stroke=\"none\"\n    curve=\"linear\"\n  />\n  {/* Normal range: average low \u2192 average high */}\n  <RadialArea\n    dataKey=\"max\"\n    baseDataKey=\"min\"\n    color=\"var(--chart-1)\"\n    fillOpacity={0.28}\n    rampFrom={1}\n    stroke=\"none\"\n    curve=\"linear\"\n  />\n  {/* This year up to today; ends in a pulsing \"now\" marker */}\n  <RadialLine dataKey=\"temp\" strokeWidth={1.5} />\n  <RadialScrubber variant=\"gradient\" />\n  <RadialCenter>\n    {({ index }) => {\n      const day = days[index ?? todayIndex];\n      return (\n        <ChartStatFlow\n          value={day.temp ?? day.avg}\n          label={day.temp === null ? \"normal average\" : formatDay(day.date)}\n          suffix=\"\u00b0F\"\n          formatOptions={{ maximumFractionDigits: 1 }}\n        />\n      );\n    }}\n  </RadialCenter>\n</RadialChart>"
+   "code": "const series = [\n  { dataKey: \"temp\", label: \"2026\", color: \"var(--chart-1)\" },\n];\n\n<RadialChart\n  angleType=\"time\"\n  data={days}\n  xDataKey=\"date\"\n  series={series}\n  trackNow\n  valueKeys={[\"minmin\", \"maxmax\"]}\n  minValue=\"auto\"\n  maxValue=\"auto\"\n  niceValues={false}\n>\n  <RadialAxis showCircle={false} valueTicks={4} valueTickFormat={(v) => `${v}°F`} />\n  {/* Record extremes */}\n  <RadialArea\n    dataKey=\"maxmax\"\n    baseDataKey=\"minmin\"\n    color=\"var(--chart-1)\"\n    fillOpacity={0.14}\n    rampFrom={1}\n    stroke=\"none\"\n    curve=\"linear\"\n  />\n  {/* Normal range: average low → average high */}\n  <RadialArea\n    dataKey=\"max\"\n    baseDataKey=\"min\"\n    color=\"var(--chart-1)\"\n    fillOpacity={0.28}\n    rampFrom={1}\n    stroke=\"none\"\n    curve=\"linear\"\n  />\n  {/* This year up to today; ends in a pulsing \"now\" marker */}\n  <RadialLine dataKey=\"temp\" strokeWidth={1.5} />\n  <RadialScrubber variant=\"gradient\" />\n  <RadialCenter>\n    {({ index }) => {\n      const day = days[index ?? todayIndex];\n      return (\n        <ChartStatFlow\n          value={day.temp ?? day.avg}\n          label={day.temp === null ? \"normal average\" : formatDay(day.date)}\n          suffix=\"°F\"\n          formatOptions={{ maximumFractionDigits: 1 }}\n        />\n      );\n    }}\n  </RadialCenter>\n</RadialChart>"
   },
   {
    "id": "bklit-radial-chart--4",
@@ -3305,7 +3309,7 @@
    "description": "US state populations stacked by age band around the circle, sorted by total, with rotated state labels and compact value rings on a radial scale",
    "original": "https://bklit.com/charts/radial-chart",
    "install": "npx shadcn@latest add @bklit/radial-chart",
-   "code": "const series = [\n  { dataKey: \"under14\", label: \"Under 14\" },\n  { dataKey: \"age14to24\", label: \"14\u201324\" },\n  { dataKey: \"age25to44\", label: \"25\u201344\" },\n  { dataKey: \"age45to64\", label: \"45\u201364\" },\n  { dataKey: \"age65plus\", label: \"65+\" },\n]; // colors default to --chart-1 \u2026 --chart-5 by position\n\nconst compact = new Intl.NumberFormat(\"en-US\", { notation: \"compact\" });\n\n<RadialChart\n  angleType=\"band\"\n  data={states} // sorted by total, largest first\n  xDataKey=\"state\"\n  series={series}\n  maxValue=\"stacked\"\n>\n  <RadialBar />\n  {/* after the bars, so value rings + labels sit on top */}\n  <RadialAxis\n    showCircle={false}\n    valueTicks={[10e6, 20e6, 30e6, 40e6]}\n    valueTickFormat={(v) => compact.format(v)}\n  />\n  <RadialCenter>\n    {({ datum, totals, values }) => {\n      const counts = datum ? values : totals;\n      return (\n        <ChartStatFlow\n          value={Object.values(counts).reduce((a, b) => a + b, 0)}\n          formatOptions={{ notation: \"compact\", maximumFractionDigits: 1 }}\n          label={datum ? String(datum.name) : \"US population\"}\n        />\n      );\n    }}\n  </RadialCenter>\n  <RadialLegend showValues={false} />\n</RadialChart>"
+   "code": "const series = [\n  { dataKey: \"under14\", label: \"Under 14\" },\n  { dataKey: \"age14to24\", label: \"14–24\" },\n  { dataKey: \"age25to44\", label: \"25–44\" },\n  { dataKey: \"age45to64\", label: \"45–64\" },\n  { dataKey: \"age65plus\", label: \"65+\" },\n]; // colors default to --chart-1 … --chart-5 by position\n\nconst compact = new Intl.NumberFormat(\"en-US\", { notation: \"compact\" });\n\n<RadialChart\n  angleType=\"band\"\n  data={states} // sorted by total, largest first\n  xDataKey=\"state\"\n  series={series}\n  maxValue=\"stacked\"\n>\n  <RadialBar />\n  {/* after the bars, so value rings + labels sit on top */}\n  <RadialAxis\n    showCircle={false}\n    valueTicks={[10e6, 20e6, 30e6, 40e6]}\n    valueTickFormat={(v) => compact.format(v)}\n  />\n  <RadialCenter>\n    {({ datum, totals, values }) => {\n      const counts = datum ? values : totals;\n      return (\n        <ChartStatFlow\n          value={Object.values(counts).reduce((a, b) => a + b, 0)}\n          formatOptions={{ notation: \"compact\", maximumFractionDigits: 1 }}\n          label={datum ? String(datum.name) : \"US population\"}\n        />\n      );\n    }}\n  </RadialCenter>\n  <RadialLegend showValues={false} />\n</RadialChart>"
   },
   {
    "id": "bklit-radial-chart--5",
@@ -3313,7 +3317,7 @@
    "category": "charts",
    "chartType": "radial-chart",
    "title": "Radial Chart - Semicircle Stacked Rings",
-   "description": "Stacked ring bars on a half circle \u2014 one ring per device, content types stacked end to end as a share of its capacity, with % ticks along the arc",
+   "description": "Stacked ring bars on a half circle — one ring per device, content types stacked end to end as a share of its capacity, with % ticks along the arc",
    "original": "https://bklit.com/charts/radial-chart",
    "install": "npx shadcn@latest add @bklit/radial-chart",
    "code": "const series = [\n  { dataKey: \"photos\", label: \"Photos\", color: \"var(--chart-1)\" },\n  { dataKey: \"apps\", label: \"Apps\", color: \"var(--chart-2)\" },\n  { dataKey: \"documents\", label: \"Documents\", color: \"var(--chart-3)\" },\n  { dataKey: \"system\", label: \"System\", color: \"var(--chart-4)\" },\n];\n\n<RadialChart\n  data={chartData}\n  xDataKey=\"device\"\n  series={series}\n  orientation=\"angular\"\n  startAngle={-90}\n  endAngle={90}\n  maxValue={100}\n  ringGap={0.18}\n>\n  <RadialAxis\n    showCircle={false}\n    valueTicks={[0, 25, 50, 75, 100]}\n    valueTickFormat={(v) => `${v}%`}\n  />\n  <RadialRingBar cornerRadius={3} segmentGap={3} />\n  {/* The hole sits on the arc's center: lift the content into the half-disc */}\n  <RadialCenter className=\"-translate-y-[30%]\">\n    {({ datum }) => (\n      <ChartStatFlow\n        value={datum ? percentUsed(datum) : overallUsed}\n        formatOptions={{ maximumFractionDigits: 0 }}\n        suffix=\"%\"\n        label={datum ? `${datum.device} used` : \"used across devices\"}\n      />\n    )}\n  </RadialCenter>\n  <RadialLegend className=\"mt-8\" showValues={false} />\n</RadialChart>"
@@ -3401,7 +3405,7 @@
    "category": "charts",
    "chartType": "scatter-chart",
    "title": "Scatter Chart - With Jitter",
-   "description": "Lines changed per merged PR by month \u2014 `jitter` spreads overlapping PRs with a deterministic offset. Fastlane auto-merges stay under 500 LOC; human-reviewed PRs spread wider. No crosshair by default; tooltips keep the original values",
+   "description": "Lines changed per merged PR by month — `jitter` spreads overlapping PRs with a deterministic offset. Fastlane auto-merges stay under 500 LOC; human-reviewed PRs spread wider. No crosshair by default; tooltips keep the original values",
    "original": "https://bklit.com/charts/scatter-chart",
    "install": "npx shadcn@latest add @bklit/scatter-chart",
    "code": "<ScatterChart\n  data={chartData}\n  formatXLabel={formatMonth}\n  jitter={{ x: 0.6 }}\n  margin={{ top: 8, right: 8, bottom: 40, left: 56 }}\n>\n  <Grid horizontal highlightRowValues={[500]} highlightRowStrokeDasharray=\"4,4\" />\n  <Scatter dataKey=\"fastlane\" fill={series.fastlane.color} radius={3} />\n  <Scatter dataKey=\"human\" fill={series.human.color} radius={3} />\n  <YAxis formatValue={formatLoc} />\n  <XAxis numTicks={12} />\n  <ChartTooltip content={({ point }) => <PrTooltip point={point} />} />\n</ScatterChart>"
@@ -3412,7 +3416,7 @@
    "category": "charts",
    "chartType": "scatter-chart",
    "title": "Scatter Chart - Rings",
-   "description": "Offset rings are opt-in \u2014 set `strokeWidth` (and optionally `ringGap`) to draw one",
+   "description": "Offset rings are opt-in — set `strokeWidth` (and optionally `ringGap`) to draw one",
    "original": "https://bklit.com/charts/scatter-chart",
    "install": "npx shadcn@latest add @bklit/scatter-chart",
    "code": "<ScatterChart data={chartData} margin={{ top: 8, right: 8, bottom: 40, left: 8 }}>\n  <Grid horizontal />\n  <Scatter dataKey=\"desktop\" ringGap={2} strokeWidth={2} />\n  <Scatter dataKey=\"mobile\" ringGap={2} strokeWidth={2} />\n  <XAxis />\n  <ChartTooltip />\n</ScatterChart>"
@@ -3635,7 +3639,7 @@
    "description": "Bars grow from zero, so profit and loss read above and below the baseline.",
    "original": "https://bklit.com/charts/sparkline",
    "install": "npx shadcn@latest add @bklit/sparkline",
-   "code": "const hover = useSparklineHover<Point>();\nconst shown = hover.datum ?? data.at(-1);\n\n<span>{shown.day} \u00b7 {shown.value}</span>\n<BarSparkline data={data} dataKey=\"value\" height={56} {...hover.sparklineProps} />"
+   "code": "const hover = useSparklineHover<Point>();\nconst shown = hover.datum ?? data.at(-1);\n\n<span>{shown.day} · {shown.value}</span>\n<BarSparkline data={data} dataKey=\"value\" height={56} {...hover.sparklineProps} />"
   },
   {
    "id": "bklit-sparkline--6",
@@ -3757,6 +3761,78 @@
    "original": "https://bklit.com/charts/sunburst-chart",
    "install": "npx shadcn@latest add @bklit/sunburst-chart",
    "code": "const { items, arcIndices } = legendForFocus(data, focusId);\n\n<SunburstChart\n  data={data}\n  focusId={focusId}\n  hoveredIndex={hoveredIndex}\n  onFocusChange={setFocusId}\n  onHoverChange={setHoveredIndex}\n>\n  {arcs.map((arc) => (\n    <SunburstSegment index={arc.arcIndex} key={arc.id} />\n  ))}\n  <SunburstCenter />\n</SunburstChart>\n<Legend hoveredIndex={legendIndex} items={items} onHoverChange={setLegendIndex}>\n  <LegendItemComponent>\n    <LegendMarker />\n    <LegendLabel />\n    <LegendValue showPercentage />\n  </LegendItemComponent>\n</Legend>"
+  },
+  {
+   "id": "toggle-squash",
+   "source": "theecommguy",
+   "category": "transitions",
+   "title": "Toggle Squash",
+   "description": "A switch whose knob stretches as it slides, then lands round. The leading edge moves first and the trailing edge catches up.",
+   "original": "https://www.instagram.com/reel/Dg_YniKNg2k/",
+   "file": "transitions/toggle-squash.html"
+  },
+  {
+   "id": "hold-to-confirm",
+   "source": "theecommguy",
+   "category": "transitions",
+   "title": "Hold to Confirm",
+   "description": "A delete button you press and hold to fill. Let go early and it drains back, so deletes are never accidental.",
+   "original": "https://www.instagram.com/reel/Dg_YniKNg2k/",
+   "file": "transitions/hold-to-confirm.html"
+  },
+  {
+   "id": "magnetic-button",
+   "source": "theecommguy",
+   "category": "transitions",
+   "title": "Magnetic Button",
+   "description": "A button that leans toward your cursor as it comes near, with the label leaning further, then springs back.",
+   "original": "https://www.instagram.com/reel/Dg_YniKNg2k/",
+   "file": "transitions/magnetic-button.html"
+  },
+  {
+   "id": "tab-pill-glide",
+   "source": "theecommguy",
+   "category": "transitions",
+   "title": "Tab Pill Glide",
+   "description": "Tabs with a sliding pill whose front edge moves first while the back edge catches up, so it stretches between tabs.",
+   "original": "https://www.instagram.com/reel/Dg_YniKNg2k/",
+   "file": "transitions/tab-pill-glide.html"
+  },
+  {
+   "id": "skeleton-handoff",
+   "source": "theecommguy",
+   "category": "transitions",
+   "title": "Skeleton Handoff",
+   "description": "A loading skeleton whose shimmer sweeps across and reveals the real content as it passes, instead of a hard swap.",
+   "original": "https://www.instagram.com/reel/Dg_YniKNg2k/",
+   "file": "transitions/skeleton-handoff.html"
+  },
+  {
+   "id": "button-to-progress",
+   "source": "theecommguy",
+   "category": "transitions",
+   "title": "Button to Progress",
+   "description": "A button that shrinks into its own progress bar while the task runs, then turns back into a button showing the result.",
+   "original": "https://www.instagram.com/reel/Dg_YniKNg2k/",
+   "file": "transitions/button-to-progress.html"
+  },
+  {
+   "id": "origin-aware-menu",
+   "source": "theecommguy",
+   "category": "transitions",
+   "title": "Origin-Aware Menu",
+   "description": "A dropdown that grows out of the button you clicked, not from nowhere: its transform origin follows the trigger.",
+   "original": "https://www.instagram.com/reel/Dg_YniKNg2k/",
+   "file": "transitions/origin-aware-menu.html"
+  },
+  {
+   "id": "search-expand",
+   "source": "theecommguy",
+   "category": "transitions",
+   "title": "Search Expand",
+   "description": "A search icon that unrolls into a full field, with the icon turning and sliding aside as the input fades in.",
+   "original": "https://www.instagram.com/reel/Dg_YniKNg2k/",
+   "file": "transitions/search-expand.html"
   }
  ]
 }

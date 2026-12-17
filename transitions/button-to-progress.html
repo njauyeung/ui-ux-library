@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Button to Progress</title>
+<style>
+:root{--bg:#fff;--ink:#0b0b0c;--mute:#62626b;--line:#e4e4e7;--soft:#e4e4e7;--shine:#ffffff88;--acc:#2F5CFF;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+:root[data-theme=dark]{--bg:#0c0c0d;--ink:#f4f4f5;--mute:#a1a1aa;--line:#2a2a30;--soft:#2a2a30;--shine:#ffffff1a}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0c0c0d;--ink:#f4f4f5;--mute:#a1a1aa;--line:#2a2a30;--soft:#2a2a30;--shine:#ffffff1a}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:transparent;color:var(--ink);font:16px/1.5 Satoshi,"Instrument Sans",ui-sans-serif,system-ui,sans-serif;display:grid;place-items:center;overflow:hidden}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.hint{position:fixed;bottom:12px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute)}
+.ghost{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.bp{position:relative;overflow:hidden;border:0;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer;width:170px;height:48px;border-radius:24px;transition:width .45s var(--ease),height .45s var(--ease),border-radius .45s var(--ease),background .3s}
+.bp span{position:relative;transition:opacity .2s}
+.bp b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--acc)}
+.bp.bar{width:240px;height:8px;border-radius:4px;background:var(--soft);cursor:default}
+.bp.bar span{opacity:0}
+.bp.ok{background:#30a46c;color:#fff}
+</style>
+</head>
+<body>
+<button class="bp" id="bp"><b></b><span>Upload file</span></button>
+<script>
+/* Follows the UI/UX Library's light/dark toggle when embedded; otherwise uses the system setting. */
+try{const r=parent.document.documentElement;if(r!==document.documentElement){const s=()=>document.documentElement.dataset.theme=r.classList.contains('dark')?'dark':'light';s();new MutationObserver(s).observe(r,{attributes:true,attributeFilter:['class']})}}catch(e){}
+{
+const $=id=>document.getElementById(id);
+const bp=$('bp'),bf=bp.querySelector('b'),bs=bp.querySelector('span');let busy=false;
+bp.onclick=()=>{if(busy)return;busy=true;bp.classList.add('bar');bf.style.transition='none';bf.style.width='0';
+  setTimeout(()=>{bf.style.transition='width 1.6s cubic-bezier(.65,0,.35,1)';bf.style.width='100%'},450);
+  setTimeout(()=>{bf.style.transition='opacity .2s';bf.style.opacity='0';bp.classList.remove('bar');bp.classList.add('ok');bs.textContent='Uploaded'},2150);
+  setTimeout(()=>{bp.classList.remove('ok');bs.textContent='Upload file';bf.style.width='0';bf.style.opacity='1';busy=false},3800)};
+}
+</script>
+</body>
+</html>

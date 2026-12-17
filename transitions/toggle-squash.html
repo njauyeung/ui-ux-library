@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toggle Squash</title>
+<style>
+:root{--bg:#fff;--ink:#0b0b0c;--mute:#62626b;--line:#e4e4e7;--soft:#e4e4e7;--shine:#ffffff88;--acc:#2F5CFF;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+:root[data-theme=dark]{--bg:#0c0c0d;--ink:#f4f4f5;--mute:#a1a1aa;--line:#2a2a30;--soft:#2a2a30;--shine:#ffffff1a}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0c0c0d;--ink:#f4f4f5;--mute:#a1a1aa;--line:#2a2a30;--soft:#2a2a30;--shine:#ffffff1a}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:transparent;color:var(--ink);font:16px/1.5 Satoshi,"Instrument Sans",ui-sans-serif,system-ui,sans-serif;display:grid;place-items:center;overflow:hidden}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.hint{position:fixed;bottom:12px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute)}
+.ghost{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tg{width:76px;height:42px;border-radius:99px;border:0;background:var(--soft);position:relative;cursor:pointer;transition:background .3s}
+.tg[aria-checked=true]{background:var(--acc)}
+.tg i{position:absolute;top:5px;bottom:5px;left:5px;right:39px;border-radius:99px;background:#fff;box-shadow:0 2px 6px #0003}
+.tg[aria-checked=true] i{left:39px;right:5px;transition:right .32s var(--ease),left .32s var(--ease) .09s}
+.tg[aria-checked=false] i{transition:left .32s var(--ease),right .32s var(--ease) .09s}
+</style>
+</head>
+<body>
+<button class="tg" id="tg" role="switch" aria-checked="false" aria-label="Toggle"><i></i></button>
+<script>
+/* Follows the UI/UX Library's light/dark toggle when embedded; otherwise uses the system setting. */
+try{const r=parent.document.documentElement;if(r!==document.documentElement){const s=()=>document.documentElement.dataset.theme=r.classList.contains('dark')?'dark':'light';s();new MutationObserver(s).observe(r,{attributes:true,attributeFilter:['class']})}}catch(e){}
+{
+const $=id=>document.getElementById(id);
+const tg=$('tg');tg.onclick=()=>tg.setAttribute('aria-checked',tg.getAttribute('aria-checked')!=='true');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tab Pill Glide</title>
+<style>
+:root{--bg:#fff;--ink:#0b0b0c;--mute:#62626b;--line:#e4e4e7;--soft:#e4e4e7;--shine:#ffffff88;--acc:#2F5CFF;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+:root[data-theme=dark]{--bg:#0c0c0d;--ink:#f4f4f5;--mute:#a1a1aa;--line:#2a2a30;--soft:#2a2a30;--shine:#ffffff1a}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0c0c0d;--ink:#f4f4f5;--mute:#a1a1aa;--line:#2a2a30;--soft:#2a2a30;--shine:#ffffff1a}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:transparent;color:var(--ink);font:16px/1.5 Satoshi,"Instrument Sans",ui-sans-serif,system-ui,sans-serif;display:grid;place-items:center;overflow:hidden}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.hint{position:fixed;bottom:12px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute)}
+.ghost{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tabs{position:relative;display:flex;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:4px}
+.tabs button{position:relative;z-index:1;border:0;background:none;padding:10px 16px;min-height:44px;border-radius:99px;cursor:pointer;font-size:15px;font-weight:500;color:var(--mute);transition:color .25s}
+.tabs button[aria-selected=true]{color:var(--bg)}
+.tabs i{position:absolute;top:4px;bottom:4px;border-radius:99px;background:var(--ink)}
+</style>
+</head>
+<body>
+<div class="tabs" id="tabs" role="tablist"><i id="pill"></i><button role="tab" aria-selected="true">Home</button><button role="tab" aria-selected="false">Projects</button><button role="tab" aria-selected="false">Library</button><button role="tab" aria-selected="false">About</button></div>
+<script>
+/* Follows the UI/UX Library's light/dark toggle when embedded; otherwise uses the system setting. */
+try{const r=parent.document.documentElement;if(r!==document.documentElement){const s=()=>document.documentElement.dataset.theme=r.classList.contains('dark')?'dark':'light';s();new MutationObserver(s).observe(r,{attributes:true,attributeFilter:['class']})}}catch(e){}
+{
+const $=id=>document.getElementById(id);
+const tabs=$('tabs'),pill=$('pill'),tb=[...tabs.querySelectorAll('button')];let cur=0;
+const place=(i,anim)=>{const b=tb[i],L=b.offsetLeft,R=tabs.clientWidth-(b.offsetLeft+b.offsetWidth);
+  if(anim){const d='.32s cubic-bezier(.22,1,.36,1)';pill.style.transition=i>cur?`right ${d},left ${d} .1s`:`left ${d},right ${d} .1s`}else pill.style.transition='none';
+  pill.style.left=L+'px';pill.style.right=R+'px';tb.forEach((x,j)=>x.setAttribute('aria-selected',j===i));cur=i};
+tb.forEach((b,i)=>b.onclick=()=>place(i,true));
+place(0,false);document.fonts.ready.then(()=>place(cur,false));
+const ro=new ResizeObserver(()=>place(cur,false));ro.observe(tabs);
+}
+</script>
+</body>
+</html>

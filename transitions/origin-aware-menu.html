@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Origin-Aware Menu</title>
+<style>
+:root{--bg:#fff;--ink:#0b0b0c;--mute:#62626b;--line:#e4e4e7;--soft:#e4e4e7;--shine:#ffffff88;--acc:#2F5CFF;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+:root[data-theme=dark]{--bg:#0c0c0d;--ink:#f4f4f5;--mute:#a1a1aa;--line:#2a2a30;--soft:#2a2a30;--shine:#ffffff1a}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0c0c0d;--ink:#f4f4f5;--mute:#a1a1aa;--line:#2a2a30;--soft:#2a2a30;--shine:#ffffff1a}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:transparent;color:var(--ink);font:16px/1.5 Satoshi,"Instrument Sans",ui-sans-serif,system-ui,sans-serif;display:grid;place-items:center;overflow:hidden}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.hint{position:fixed;bottom:12px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute)}
+.ghost{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{place-items:start center;padding-top:40px}
+.om{position:relative;width:340px;display:flex;justify-content:space-between;gap:8px}
+.menu{position:absolute;top:56px;width:170px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 12px 30px #0002;opacity:0;transform:scale(.55);pointer-events:none;transition:opacity .18s,transform .3s var(--spring);z-index:5}
+.menu.open{opacity:1;transform:scale(1);pointer-events:auto}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:9px;font-size:14px;cursor:pointer;min-height:40px}
+.menu button:hover{background:var(--soft)}
+</style>
+</head>
+<body>
+<div class="om" id="om">
+  <button class="ghost" data-m>Edit</button><button class="ghost" data-m>Share</button><button class="ghost" data-m>More</button>
+  <div class="menu" id="menu" role="menu"><button role="menuitem">Rename</button><button role="menuitem">Duplicate</button><button role="menuitem">Move to bucket</button></div>
+</div>
+<div class="hint">Try each button</div>
+<script>
+/* Follows the UI/UX Library's light/dark toggle when embedded; otherwise uses the system setting. */
+try{const r=parent.document.documentElement;if(r!==document.documentElement){const s=()=>document.documentElement.dataset.theme=r.classList.contains('dark')?'dark':'light';s();new MutationObserver(s).observe(r,{attributes:true,attributeFilter:['class']})}}catch(e){}
+{
+const $=id=>document.getElementById(id);
+const om=$('om'),menu=$('menu');let owner=null;
+const close=()=>{menu.classList.remove('open');owner=null};
+om.querySelectorAll('[data-m]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(owner===b){close();return}
+  const w=om.clientWidth,mw=menu.offsetWidth,c=b.offsetLeft+b.offsetWidth/2,x=Math.min(Math.max(c-mw/2,0),w-mw);
+  menu.style.transition='none';menu.classList.remove('open');menu.style.left=x+'px';menu.style.transformOrigin=`${c-x}px -12px`;
+  void menu.offsetWidth;menu.style.transition='';menu.classList.add('open');owner=b});
+document.addEventListener('click',e=>{if(!menu.contains(e.target))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+menu.querySelectorAll('button').forEach(b=>b.onclick=close);
+}
+</script>
+</body>
+</html>

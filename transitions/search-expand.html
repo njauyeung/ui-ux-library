@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search Expand</title>
+<style>
+:root{--bg:#fff;--ink:#0b0b0c;--mute:#62626b;--line:#e4e4e7;--soft:#e4e4e7;--shine:#ffffff88;--acc:#2F5CFF;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+:root[data-theme=dark]{--bg:#0c0c0d;--ink:#f4f4f5;--mute:#a1a1aa;--line:#2a2a30;--soft:#2a2a30;--shine:#ffffff1a}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0c0c0d;--ink:#f4f4f5;--mute:#a1a1aa;--line:#2a2a30;--soft:#2a2a30;--shine:#ffffff1a}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:transparent;color:var(--ink);font:16px/1.5 Satoshi,"Instrument Sans",ui-sans-serif,system-ui,sans-serif;display:grid;place-items:center;overflow:hidden}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.hint{position:fixed;bottom:12px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute)}
+.ghost{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.se{position:relative;width:48px;height:48px;border-radius:24px;background:var(--bg);border:1px solid var(--line);transition:width .5s var(--ease);overflow:hidden}
+.se.open{width:260px}
+.se button{position:absolute;top:0;left:0;width:46px;height:46px;border:0;background:none;display:grid;place-items:center;cursor:pointer;transition:transform .5s var(--ease)}
+.se.open button{transform:rotate(-90deg) scale(.85)}
+.se input{position:absolute;top:0;bottom:0;left:44px;right:14px;width:auto;border:0;background:none;outline:0;font:inherit;font-size:16px;color:var(--ink);opacity:0;transform:translateX(-12px);transition:opacity .25s,transform .4s var(--ease)}
+.se.open input{opacity:1;transform:none;transition-delay:.15s}
+</style>
+</head>
+<body>
+<div class="se" id="se"><button id="seb" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><input id="sei" placeholder="Search components" tabindex="-1" aria-label="Search components"></div>
+<div class="hint">Esc or click away to close</div>
+<script>
+/* Follows the UI/UX Library's light/dark toggle when embedded; otherwise uses the system setting. */
+try{const r=parent.document.documentElement;if(r!==document.documentElement){const s=()=>document.documentElement.dataset.theme=r.classList.contains('dark')?'dark':'light';s();new MutationObserver(s).observe(r,{attributes:true,attributeFilter:['class']})}}catch(e){}
+{
+const $=id=>document.getElementById(id);
+const se=$('se'),seb=$('seb'),sei=$('sei');
+const open=()=>{se.classList.add('open');sei.tabIndex=0;setTimeout(()=>sei.focus(),200)};
+const shut=()=>{se.classList.remove('open');sei.tabIndex=-1;sei.value=''};
+seb.onclick=()=>se.classList.contains('open')?shut():open();
+sei.addEventListener('keydown',e=>{if(e.key==='Escape'){shut();seb.focus()}});
+document.addEventListener('pointerdown',e=>{if(!se.contains(e.target)&&!sei.value)shut()});
+}
+</script>
+</body>
+</html>
