@@ -19,6 +19,13 @@ const KK_LAZY = Object.fromEntries(Object.entries(LOAD).map(([k, f]) => [k, lazy
 const CHART_FRAMES: Record<string, { w: number; h: number }> = { cartesian: { w: 720, h: 420 }, compact: { w: 520, h: 440 }, wide: { w: 860, h: 440 } };
 
 const ELEMENTS: El[] = [
+  // High-craft transitions from theecommguy's reel, each a standalone page in transitions/.
+  ...TRANSITIONS.map((t): El => ({
+    id: t.slug, source: "craft", cat: "transitions", title: t.title, desc: t.desc,
+    href: REEL, copy: t.code, code: t.code,
+    frame: { w: 420, h: 260, mode: "contain" },
+    render: () => <iframe className="block size-full border-0 bg-transparent" src={`transitions/${t.slug}.html`} title={t.title} />,
+  })),
   ...ITEMS.map((i): El => {
     const D = KK_LAZY[i.slug];
     return {
@@ -31,13 +38,6 @@ const ELEMENTS: El[] = [
     id: `bklit-${c.slug}`, source: "bklit", cat: "charts", chart: c.chart, title: c.title, desc: c.desc,
     href: `https://bklit.com/charts/${c.chart}`, copy: c.code, code: c.code,
     frame: { ...(CHART_FRAMES[c.layout] ?? CHART_FRAMES.cartesian), mode: "contain" }, render: c.render,
-  })),
-  // High-craft transitions from theecommguy's reel, each a standalone page in transitions/.
-  ...TRANSITIONS.map((t): El => ({
-    id: t.slug, source: "craft", cat: "transitions", title: t.title, desc: t.desc,
-    href: REEL, copy: t.code, code: t.code,
-    frame: { w: 420, h: 260, mode: "contain" },
-    render: () => <iframe className="block size-full border-0 bg-transparent" src={`transitions/${t.slug}.html`} title={t.title} />,
   })),
 ];
 

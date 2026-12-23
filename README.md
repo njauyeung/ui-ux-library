@@ -19,7 +19,7 @@ On the page: one search bar. Type to search, or pick a tag (My picks, a category
 
 - `index.html`: the whole site in one file (built from `app/`).
 - `library.json`: every element as data: id, source, category, chart type, title, description, link to the original, install command, and for charts the example code. This is the file to read when pulling an element into another project.
-- `transitions/`: a viewing page (`transitions/index.html`, live at /ui-ux-library/transitions/) plus one standalone HTML file per transition (no dependencies). Copy the file, or its CSS and script, into any page. The library shows each one live in an iframe and follows its light/dark toggle.
+- `transitions/`: one standalone HTML file per transition (no dependencies). Copy the file, or its CSS and script, into any page. These are the files behind the library's transition cards, which open the list and sit under the **Transitions** tag. There is no separate Transitions page; transitions are part of the library.
 - `buckets.json`: saved groups of element ids. `picks` is what the **My picks** tag shows on the live site. To change it, edit the ids here (or ask Claude to).
 - `app/`: source of the page (Vite + React + Tailwind).
 
